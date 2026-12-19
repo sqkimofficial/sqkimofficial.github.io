@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 605" preserveAspectRatio="none">
+ <path d="M602 440H816V465H818V515H638V466H602Z" fill="white"/>
+ <g font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#25282b">
+  <g text-anchor="end">
+   <text x="352" y="37">Family Dining Capsules</text>
+   <text x="313" y="61">Meeting Capsule</text>
+   <text x="296" y="85">Children’s Entertainment Capsule</text>
+   <text x="277" y="103">Relax &amp; Meditation Capsule</text>
+   <text x="128" y="158">Personal Mobility<tspan x="128" dy="16">Parking &amp; Charging</tspan><tspan x="128" dy="16">Area</tspan></text>
+   <text x="128" y="297">Queuing Area</text>
+   <text x="128" y="333">Transformer Box</text>
+   <text x="128" y="358">LED Display Screen</text>
+  </g>
+  <text x="453" y="37">Cafe &amp; Vending Machines</text>
+  <text x="503" y="61">Rest Rooms</text>
+  <text x="542" y="84">ESS</text>
+  <text x="692" y="300">Commercial EV<tspan x="692" dy="16">Charging Area</tspan></text>
+  <text x="610" y="457" font-weight="600">Circulation Organizations</text>
+  <g font-size="10">
+   <text x="643" y="477">Electric Vehicle Circulation</text>
+   <text x="643" y="492">Electric Personal Mobility Circulation</text>
+   <text x="643" y="507">Pedestrian Circulation</text>
+  </g>
+ </g>
+</svg>

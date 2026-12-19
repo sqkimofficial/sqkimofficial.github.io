@@ -1,0 +1,47 @@
+@font-face{
+ font-family:Caveat;font-style:normal;font-weight:400 700;font-display:swap;
+ src:url("fonts/caveat.woff2") format("woff2");
+}
+
+/* The same statement returns after interviews, with a pencil correction. */
+.notes{
+ --hand:Caveat,"Bradley Hand",cursive;
+ --pencil:#aa4843;
+ display:grid;grid-template-columns:min(10.85em,42%) 16% minmax(0,1fr);
+ padding:32px 0 42px;font:500 clamp(27px,2.65vw,38px)/1.22 var(--hand);
+}
+.notes dt{position:relative;width:fit-content;font:650 clamp(29px,2.8vw,40px)/1.2 var(--hand);letter-spacing:-.02em;color:var(--pencil);margin-bottom:20px}
+.notes dd{letter-spacing:-.02em;text-wrap:pretty}
+#assumption .notes dd{color:#706c69}
+.notes span{position:relative;white-space:nowrap}
+#assumption .circled{margin-inline:.14em}
+.notes:before,.notes span:after,.notes dt:after{
+ content:"";pointer-events:none;background-size:100% 100%;background-repeat:no-repeat;
+}
+.notes span:after,.notes dt:after{position:absolute}
+.notes .circled:after{
+ inset:-5% -10% -6% -9%;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 52' preserveAspectRatio='none'%3E%3Cpath d='M101 6C74 -2 2 10 4 31C5 46 34 51 78 47S143 32 139 18C135 3 84 1 54 8Q40 11 34 14' fill='none' stroke='%23aa4843' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.notes dt:after,.notes .pencil:after{
+ inset:88% -3% auto;height:.32em;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 14' preserveAspectRatio='none'%3E%3Cpath d='M2 10 Q75 -1 207 4 Q134 3 52 12' fill='none' stroke='%23aa4843' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.notes:before{
+ grid-column:2;grid-row:1;place-self:center;width:64%;aspect-ratio:120/46;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 46' preserveAspectRatio='none'%3E%3Cpath d='M4 34C34 10 76 5 114 24 M98 8 Q108 16 116 25 L92 31' fill='none' stroke='%23aa4843' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3'/%3E%3C/svg%3E");
+}
+#revision .notes>div:first-child{color:#706c69}
+#revision .notes>div:first-child dt{color:inherit}
+#revision .notes>div:first-child dt:after{
+ inset:24% -6% 10%;height:auto;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 26' preserveAspectRatio='none'%3E%3Cpath d='M3 18 Q103 11 235 7 L14 9 Q112 7 225 17' fill='none' stroke='%23aa4843' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+#revision .circled:after{display:none}
+
+@media(max-width:680px){
+ .notes{grid-template-columns:1fr;gap:42px;padding:16px 0 24px}
+ .notes:before{display:none}
+ .notes dt{margin-bottom:16px}
+ .notes dd{font-size:28px}
+}

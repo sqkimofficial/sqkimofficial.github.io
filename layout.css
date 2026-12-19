@@ -1,0 +1,307 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--page:#fafafa;--ink:#151515;--guide-color:#bb8686;--side:6.7vw;--stretch:46svh;--start:18svh}
+html{background:var(--page);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a,button{font:inherit;text-decoration:none;color:inherit;letter-spacing:inherit;cursor:pointer;border:0;background:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* Contain flings before the first animation frame, including scrollbar drags. */
+html{scrollbar-gutter:stable}
+.before-work main{max-height:calc(100svh + var(--stretch));overflow:clip}
+.before-work{overscroll-behavior-y:none}
+.forming-work{overflow-y:hidden}
+.runway{height:calc(var(--stretch) + 100svh);pointer-events:none;overflow-anchor:none}
+.hero{height:100svh;position:sticky;top:0;isolation:isolate}
+main{overflow:clip}
+.flow,.sq-gridfield,.stream{position:absolute;display:block;inset:0;width:100%;height:100%;pointer-events:none}
+.sq-gridfield{mix-blend-mode:multiply;will-change:transform}
+header,.intro{position:absolute;left:var(--side);pointer-events:auto}
+header,.actions,.jump,.status,footer,h3{display:flex;align-items:center}
+header{top:7.5svh;gap:1.6em;letter-spacing:-.04em;font-size:clamp(15px,1.38vw,24px);line-height:1}
+.name{font-weight:550}
+.status{font-size:.88em;color:#444;gap:.6em;letter-spacing:-.026em}
+.status:before{content:'';width:.48em;height:.48em;background:var(--ink);border-radius:50%}
+.intro{top:25.3svh;will-change:transform}
+h1,h2,h3{font-weight:500}
+h1{font-size:min(5vw,10svh);line-height:1.06;letter-spacing:-.062em;margin-left:-.052em}
+.intro p{font-size:clamp(17px,min(1.92vw,3.7svh),38px);max-width:min(18em,40vw);line-height:1.29;letter-spacing:-.032em;color:#535353;margin-top:2.1vw;text-wrap:balance}
+.actions{margin-top:9.4svh;gap:1.4vw;font-size:clamp(14px,1.32vw,20px);letter-spacing:-.025em}
+.jump{gap:.7em;font-weight:500;min-height:44px}
+.jump span,.pause{display:grid;place-items:center;width:24px;height:24px;border-radius:50%}
+.jump span{border:1px solid #adadad;transition:background .18s,color .18s}
+.jump svg{width:min(.94em,64%);fill:none;stroke:currentColor;stroke-width:1.85}
+.jump:hover span{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.pause{color:#555;min-width:44px;min-height:44px}
+.pause svg{width:.94em;fill:currentColor}
+.pause:hover{color:black;background:#1111}
+.test{position:fixed;z-index:4;top:calc(7.5svh - 11px);right:var(--side);display:flex;align-items:center;gap:4px;font-size:13px;letter-spacing:-.015em;padding:4px;border:1px solid #15151525;background:#fafafaf5;border-radius:24px;transition:opacity .2s}
+
+.test button{padding:0 13px;height:32px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:20px;transition:background .16s}
+.test button:hover{background:#eaeaea}
+.test .preview{background:var(--ink);color:white}
+.test svg{width:14px;fill:currentColor}
+.test[inert]{opacity:0;pointer-events:none}
+#work{position:relative;margin:calc(var(--start) - 100svh) var(--side) 0;scroll-margin-top:var(--start)}
+#work h2{font-size:32px;line-height:1.1;letter-spacing:-.056em}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 25px}
+.projects a{display:block;min-width:0}
+.projects figure{position:relative;container-type:inline-size;aspect-ratio:2748/1679;--offset:12px;--bleed:calc(var(--offset) - 1px);--grow:calc(var(--offset) - 3px)}
+.from-disk{--edge-still:none;--edge-pixels:none;--edge-clusters:none;--project-fill-mask:none}
+.projects figure>.cover,.projects figure>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mask:var(--edge-still,url(assets/edge-still.png?v=3)) center/100% 100% no-repeat}
+/* The E-Pit image extends to the same guide in both states. */
+.epit .photo{position:absolute;inset:calc(-1 * var(--bleed))}
+figure .detail{position:absolute;inset:calc(-1 * var(--bleed));opacity:0;overflow:hidden;pointer-events:none}
+/* Figma 02B. Positions are relative to the inside of each guide. */
+.detail.cito{--x:15;--y:27;--w:594}
+.detail.azure{--x:-64;--y:21;--w:644}
+.detail.melange{--x:24;--y:16.3359;--w:577}
+figure .detail svg{display:block;position:absolute;left:calc(var(--x) / 580 * 100%);top:calc(var(--y) / 314.6641 * 100%);width:calc(var(--w) / 580 * 100%);height:auto;filter:drop-shadow(0 2px 4px #19182720)}
+figure .cover,figure .detail,.project-tags,.guides{transition:opacity .26s}
+/* Keep idle tags clear of the animated edge mask. */
+.project-tags{
+ --inset:clamp(10px,3.5cqi,20px);
+ position:absolute;inset:auto var(--inset) var(--inset);pointer-events:none;
+ display:flex;flex-wrap:wrap;gap:5px;list-style:none;
+}
+.epit img{display:block;position:absolute}
+/* 02B's 660 px photograph is shifted left 55 px inside a 580 px crop. */
+.epit img:not(.brand){left:calc(-55 / 580 * 100%);top:0;width:calc(660 / 580 * 100%);height:100%;object-fit:cover}
+.epit .cover:after{content:"";position:absolute;inset:0;background:rgba(128,128,128,.65)}
+.epit .brand{position:absolute;z-index:1;left:20%;top:50%;width:60%;height:auto;transform:translateY(-50%)}
+
+.project-tags li{font-size:12px;letter-spacing:-.02em;line-height:1.3;padding:5px 9px;white-space:nowrap;color:#171717;background:#fff;border-radius:20px;box-shadow:0 0 0 1px #1515151e,0 1px 4px #15151512}
+/* Match the widths of 02B’s auto-layout pills in the browser. */
+@container (min-width:421px){
+ .project-tags li{padding-inline:10.25px}
+}
+/* With a narrower crop the front phone reaches farther into the left half. */
+@media(max-width:680px),(max-height:540px){
+ .epit img:not(.brand){left:0;width:100%;object-position:right center}
+ .project-tags li{padding:4px 6px;font-size:11px}
+ .project-tags{gap:4px}
+}
+@container (max-width:420px){
+ .project-tags li{padding:4px 7px;font-size:11px}
+}
+.intro .key-phrase{
+ /* Keep the short dashes even as the underline gets heavier. */
+ padding-bottom:1.5px;
+ background:repeating-linear-gradient(90deg,var(--guide-color) 0 3px,transparent 3px 5px) left bottom/100% 1.5px no-repeat;
+ -webkit-box-decoration-break:clone;box-decoration-break:clone
+}
+.intro.charcoal .key-phrase{--guide-color:var(--ink)}
+.guides{border:1px dashed var(--guide-color);pointer-events:none;position:absolute;inset:calc(-1 * var(--offset));opacity:0}
+.guides:before{content:"";position:absolute;inset:-7px 0 auto;height:4px;background:repeating-linear-gradient(90deg,#926565 0 1px,transparent 1px 12.5%)}
+.guides i{position:absolute;width:12px;height:12px;background:linear-gradient(#773f3f,#773f3f) center / 100% 1px no-repeat,linear-gradient(#773f3f,#773f3f) center / 1px 100% no-repeat}
+.guides i:nth-child(odd){left:-6.5px}
+.guides i:nth-child(even){right:-6.5px}
+.guides i:nth-child(-n+2){top:-6.5px}
+.guides i:nth-child(n+3){bottom:-6.5px}
+.projects a:not(.loading):is(:focus-visible,:hover) :is(.cover,.project-tags){opacity:0}
+.projects a:not(.loading):is(:focus-visible,:hover) :is(.guides,.detail){opacity:1}
+.projects a:focus-visible{outline-offset:15px}
+.caption,.projects>div>h3{margin-top:21px}
+.caption .title-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.caption .project-date{font-size:12px;font-weight:400;letter-spacing:-.01em;line-height:1.3;color:#5e5e5e;white-space:nowrap;font-variant-numeric:tabular-nums}
+.caption p{color:#525252;letter-spacing:-.018em;font-size:clamp(13px,1.18vw,17px);line-height:1.3;margin-top:5px;text-wrap:pretty}
+h3{justify-content:space-between;letter-spacing:-.04em;font-size:clamp(18px,1.65vw,24px);line-height:1.15}
+
+/* Match the case study footer in projects/case.css. */
+footer{
+ width:min(1200px,100% - 208px);margin:168px auto 0;padding:34px 0 60px;
+ justify-content:space-between;gap:16px;border-top:1px solid #26232336;
+ font-size:16px;line-height:1.45;letter-spacing:-.025em
+}
+footer small{color:#4c4b4b}
+footer a{white-space:nowrap}
+@media(max-width:950px),(max-height:540px),(pointer:coarse){
+ footer{width:min(86.6%,1200px);padding-bottom:100px}
+}
+@media(max-width:809px){footer{margin-top:128px}}
+@media(max-width:500px){footer{font-size:14px}}
+@media(max-aspect-ratio:11/10),(max-width:680px){
+ :root{--side:7vw;--start:17svh;--stretch:40svh}
+ .flow{width:100%;height:71%;inset:auto 0 0 0;mask-image:linear-gradient(transparent 12%,black 39%)}
+ header{top:6svh;font-size:clamp(15px,2.6vw,22px);gap:1.25em}
+ .intro{top:21svh}
+ h1{font-size:min(10.52vw,70px)}
+ .intro p{font-size:clamp(16px,3.8vw,25px);max-width:80vw;margin-top:3.2svh}
+ .actions{margin-top:4svh;font-size:15px;gap:3vw}
+ .test{top:auto;bottom:max(2.4svh,env(safe-area-inset-bottom));right:50%;transform:translateX(50%);white-space:nowrap;box-shadow:0 3px 22px #0001}
+ .test button{min-height:38px;padding:0 12px}
+ .projects{grid-template-columns:1fr;gap:clamp(40px,6svh,60px)}
+ .projects figure{--offset:9px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .test{top:12px;right:4vw;bottom:auto;transform:none}
+ header{top:26px;gap:.9em;font-size:14px}
+ .intro{top:25svh}
+ h1{font-size:min(6vw,12svh)}
+ .intro p{font-size:min(2.35vw,4.6svh);max-width:41vw;margin-top:3svh}
+ .actions{margin-top:5svh}
+ :root{--start:24svh}
+ .flow{inset:0;width:100%;height:100%;mask-image:none}
+}
+@media(prefers-reduced-motion:reduce){
+ :root{--stretch:38svh}
+ *{transition:none!important}
+}
+
+/* Frame 02: 120 + 558 + 84 + 558 + 120 at 1440. Only constrain unusually
+   wide windows when the second pair of covers would leave the viewport. */
+@media(min-width:681px) and (min-height:541px){
+ :root{--start:12.5svh;--row-gap:clamp(32px,min(100vw / 30,5.5svh),56px)}
+ #work{width:min(calc(100% * 5 / 6),150svh - 210px);margin-inline:auto}
+ #work h2{font-size:min(32px,3.9svh)}
+ .projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--row-gap) 7%}
+ .projects figure{width:100%;aspect-ratio:558/292.7}
+ h3{font-size:clamp(16px,2.45svh,24px)}
+ .caption p{font-size:clamp(12px,1.68svh,17px)}
+ .caption,.projects>div>h3{margin-top:clamp(16px,2.1svh,21px)}
+}
+@media(max-height:720px){
+ .projects figure{--offset:8px}
+ .caption p{font-size:12px}
+}
+/* The registration marks are painted separately from the clickable thumbnails. */
+#reveal{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#work{will-change:transform}
+.test select{font:inherit;color:inherit;cursor:pointer;background:none;padding:5px 2px 5px 9px;border:0}
+.test .preview:hover{background:#333}
+.test[hidden]{display:none}
+.projects a[aria-hidden=true]{pointer-events:none}
+@media(max-width:680px),(max-aspect-ratio:11/10){
+  .test{right:var(--side);transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  figure *{transition:none!important}
+  .test,.pause{display:none}
+}
+
+/* Compare pigments against the same grid, text and moving particles. */
+.tones{position:fixed;z-index:5;left:var(--side);bottom:3vh;display:flex;align-items:center;gap:2px;padding:6px 10px;border:1px solid #15151522;border-radius:30px;background:#fafafaf5;box-shadow:0 2px 10px #1111;font-size:13px;letter-spacing:-.02em;transition:opacity .16s}
+.tones[inert]{opacity:0;pointer-events:none}
+.tones output{display:block;min-width:72px;padding:0 6px}
+.tones button,.tones label{display:grid;place-items:center;position:relative;width:31px;height:31px;cursor:pointer;border-radius:50%}
+.tones button:before,.tones label:before{content:'';width:21px;height:21px;background:var(--tone);border-radius:50%;box-shadow:inset 0 0 0 1px #15151512}
+.tones :is(button[aria-pressed=true],label.active):before{outline:1.5px solid #292929;outline-offset:2px}
+.tones button:hover:before{outline:1px solid #15151566;outline-offset:2px}
+.tones label{margin-left:7px}
+.tones label:after{content:'+';position:absolute;color:white;font:16px/1 Arial;pointer-events:none;text-shadow:0 1px 3px #222}
+.tones label:not(.active):before{background:conic-gradient(#bd9189,#b6a575,#789681,#7896b4,#9f81a6,#bd9189)}
+.tones label:focus-within{outline:2px solid #151515}
+.tones input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+@media(max-width:680px),(max-aspect-ratio:11/10){
+ .tones{left:var(--side);bottom:max(2.4svh,env(safe-area-inset-bottom))}
+ .tones output{display:none}
+ .tones button,.tones label{width:28px}
+}
+@media(max-width:780px){
+ body:has(.tones) .test{right:4vw;transform:none}
+ .tones{left:50%;bottom:calc(64px + 2.4svh);transform:translateX(-50%)}
+ .tones output{display:block}
+}
+@media(max-width:360px){.tones output{display:none}}
+
+@media(min-width:781px) and (max-aspect-ratio:11/10) and (min-height:541px){
+ .test{top:calc(6svh - 11px);right:var(--side);bottom:auto;transform:none;box-shadow:none}
+}
+@media(max-width:680px){
+ .projects{grid-template-columns:1fr}
+}
+
+/* 5 x 4 phase sheet. Step only between complete masks so no pixels
+   slide over the artwork. Freeze the clean frame on pointer or focus. */
+@media(prefers-reduced-motion:no-preference){
+ #work[data-edges=clusters]{--edge-sheet:var(--edge-clusters,url(assets/edge-clusters.png?v=2))}
+ .projects a .cover{
+   mask-image:var(--edge-sheet,var(--edge-pixels,url(assets/edge-pixels.png?v=2)));mask-size:500% 400%;mask-position:0 0;
+   animation:pulse-edges 2.4s steps(1,end) infinite;
+ }
+ .projects a:nth-child(2) .cover{animation-duration:2.8s}
+ .projects a:nth-child(3) .cover{animation-duration:2.2s;animation-direction:reverse}
+ .projects a:nth-child(4) .cover{animation-duration:2.6s;animation-direction:reverse}
+ .projects a:is(.loading,:hover,:focus-visible) .cover,.motion-paused .projects a .cover{animation-play-state:paused}
+}
+@keyframes pulse-edges{
+ 0%,100%{mask-position:0 0} 5%{mask-position:25% 0} 10%{mask-position:50% 0} 15%{mask-position:75% 0} 20%{mask-position:100% 0}
+ 25%{mask-position:0 33.33333%} 30%{mask-position:25% 33.33333%} 35%{mask-position:50% 33.33333%} 40%{mask-position:75% 33.33333%} 45%{mask-position:100% 33.33333%}
+ 50%{mask-position:0 66.66667%} 55%{mask-position:25% 66.66667%} 60%{mask-position:50% 66.66667%} 65%{mask-position:75% 66.66667%} 70%{mask-position:100% 66.66667%}
+ 75%{mask-position:0 100%} 80%{mask-position:25% 100%} 85%{mask-position:50% 100%} 90%{mask-position:75% 100%} 95%{mask-position:100% 100%}
+}
+
+/* The comparison control shares the heading row without shifting the grid. */
+.work-heading{position:relative}
+.edge-options{position:absolute;top:0;right:0;display:flex;gap:2px;background:#fafafae6;border:1px solid #15151526;padding:3px;border-radius:24px;font-size:13px;letter-spacing:-.02em}
+.edge-options button{min-height:28px;padding-inline:13px;border-radius:20px}
+.edge-options button:hover{background:#1515150d}
+.edge-options [aria-pressed=true],.edge-options [aria-pressed=true]:hover{background:var(--ink);color:white}
+.before-work .edge-options{visibility:hidden}
+@media(min-width:681px) and (min-height:541px) and (max-height:779px){
+ .with-nav #work{padding-top:max(0px,calc(64px - 7.5svh))}
+ .edge-options{padding:2px;top:-1px}
+ .edge-options button{min-height:24px}
+}
+@media(max-width:420px){
+ #work h2{font-size:min(7.2vw,28px)}
+ .edge-options{font-size:12px;top:-3px}
+ .edge-options button{padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce){.edge-options{display:none}}
+
+main{--section-space:max(clamp(112px,14svh,160px),min(10vw,176px))}
+#about,#words{position:relative;scroll-margin-top:clamp(112px,14svh,160px)}
+#sq-about{margin-top:var(--section-space)}
+#about .sq-scrap{padding-block:0;background:transparent;overflow:visible}
+#about .sq-scrap:before{display:none}
+#words{margin:var(--section-space) auto 0;width:83.33333%}
+#words h2,#recognition h2{font-size:max(24px,2.5vw);font-weight:500;letter-spacing:-.055em;line-height:calc(40 / 36)}
+@media(max-width:650px){
+ #words{width:86.66667%}
+ #words h2,#recognition h2{font-size:24px;line-height:26px}
+}
+
+/* Scrub whole frames of the alpha sheet, including during a quick reversal.
+   The registration guides remain independent of the artwork and its tags. */
+@property --project-fill{syntax:"<number>";inherits:false;initial-value:0}
+@media(prefers-reduced-motion:no-preference){
+ @supports (width:round(nearest,1px,1px)){
+   .projects a .detail{
+     mask:var(--project-fill-mask,url(assets/project-fill.png)) 0 0/100% 3300% no-repeat;
+     mask-position:0 calc(round(nearest,var(--project-fill),1) * 3.125%);
+     opacity:clamp(0,var(--project-fill),1);
+     transition:--project-fill 540ms linear;
+   }
+   .projects a:not(.loading):is(:focus-visible,:hover) .detail{
+     --project-fill:32;
+   }
+   .projects a .cover{transition:opacity 380ms ease-in-out}
+ }
+}
+
+/* A horizontal rule between each pair of sections. The two small crosses
+   align with the outer edges of the content and the testimonial grid. */
+/* Keep previous captions clear of the fixed header on section jumps. */
+.section-lines main{
+ --anchor-top:calc(clamp(20px,5svh,60px) + 72px + var(--section-gap));
+ --section-space:calc(var(--anchor-top) + 6px);
+}
+.section-lines :is(#about,#words,#recognition){
+ --line-inset:-6px;
+ scroll-margin-top:var(--anchor-top);
+}
+.section-lines #about{--line-inset:calc(8.33333% - 6px)}
+@media(max-width:650px){
+ .section-lines #about{--line-inset:calc(6.66667% - 6px)}
+}
+.section-lines :is(#about,#words,#recognition):before{
+ content:"";position:absolute;pointer-events:none;
+ top:calc(-1 * var(--section-gap) - 6px);height:12px;
+ inset-inline:var(--line-inset);
+ --cross:linear-gradient(#89585899 0 0);
+ background:
+  var(--cross) left 6px center/1px 11px,
+  var(--cross) right 6px center/1px 11px,
+  var(--cross) left center/12px 1px,
+  var(--cross) right center/12px 1px,
+  linear-gradient(#25252526 0 0) center/100% 1px;
+ background-repeat:no-repeat;
+}

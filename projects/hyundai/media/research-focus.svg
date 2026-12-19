@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="1118" viewBox="0 0 645 559">
+ <title>Research focus</title>
+ <path fill="#e8eaeae0" fill-rule="evenodd" d="M310 4a275 275 0 1 0 .01 0M310 168a110 110 0 1 0 .01 0"/>
+ <g fill="none" stroke="#45494b" stroke-width="6">
+  <path d="M188 32A275 275 0 0 0 57 387M432 32A275 275 0 0 1 563 387M121 479A275 275 0 0 0 499 479"/>
+  <circle cx="310" cy="278" r="110"/>
+  <path d="M310 168V60M222 344L133 405M398 344L487 405"/>
+  <path d="M200 278H420" stroke-width="3"/>
+ </g>
+ <g text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="37" fill="#25282b">
+  <text x="310" y="46">DEVICE</text>
+  <text x="310" y="251" font-weight="500">USER</text><text x="310" y="327" font-weight="500">VEHICLE</text>
+  <g fill="#116f67" font-weight="500"><text x="82" y="451">SPACE</text><text x="559" y="451">SERVICE</text></g>
+ </g>
+</svg>

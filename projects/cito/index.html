@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CITO — Sun-Q Kim</title>
+<link rel="stylesheet" href="../../navigation.css?v=9">
+<link rel="stylesheet" href="../case.css?v=32">
+<link rel="stylesheet" href="notes.css?v=3">
+<script type="module" src="../../contact.js?v=4"></script>
+<script src="../case.js?v=18" defer></script>
+<link rel="stylesheet" href="../../dither-zoom.css?v=1">
+<link rel="stylesheet" href="../../project-navigation.css?v=3">
+<link rel="expect" href="#project-ready" blocking="render">
+<script src="../../dither-zoom.js?v=1"></script>
+<script src="../../project-navigation.js?v=6" data-project="cito"></script>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/png" sizes="16x16" href="/sqk-dark-16.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/sqk-dark-32.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="48x48" href="/sqk-dark-48.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="64x64" href="/sqk-dark-64.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="16x16" href="/sqk-light-16.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/sqk-light-32.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="/sqk-light-48.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="64x64" href="/sqk-light-64.png" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://www.sqkim.design/projects/cito/">
+<meta name="description" content="CITO is an AI-native research workspace that connects your sources, thoughts, and writing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CITO — Sun-Q Kim">
+<meta property="og:description" content="CITO is an AI-native research workspace that connects your sources, thoughts, and writing.">
+<meta property="og:url" content="https://www.sqkim.design/projects/cito/">
+<meta property="og:image" content="https://www.sqkim.design/card-study/assets/cito.png">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="/analytics.js"></script>
+</head>
+<body>
+<header class="nav-study" data-surface="glass">
+ <a class="sqk-home" href="/" aria-label="Sun-Q Kim, home">
+  <svg viewBox="0 0 512 512" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="25" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M256 47H66.5V143.5H256.5V428.5H66.5V238H256.5M162.5 392V464.5M445.5 238L256.5 333L445 428"/>
+  </svg>
+ </a>
+
+ <nav aria-label="Portfolio" class="top-bar">
+  <a href="/#work">Work</a>
+  <a href="/#about">About</a>
+  <sq-contact><a class="email" href="mailto:sqkim@berkeley.edu">Contact ↗</a></sq-contact>
+ </nav>
+</header>
+<nav class="chapters" aria-label="Case study chapters">
+ <button type="button" class="chapter-menu" aria-expanded="false" aria-controls="chapter-rail">Chapters <span aria-hidden="true">+</span></button>
+ <div id="chapter-rail">
+  <div class="segment"><a href="#cito-intro"><span>Intro</span></a></div>
+  <div class="segment"><a href="#cito-problem"><span>Problem</span></a></div>
+  <div class="segment"><a href="#cito-solution"><span>Solution</span></a>
+   <button class="ruler-toggle" type="button" aria-expanded="false" aria-controls="solution-ruler" aria-label="Solution subsections"></button>
+   <div id="solution-ruler" class="ruler" role="group" aria-label="Solution subsections">
+    <a href="#workflow"><span>Overview</span></a>
+    <a href="#academic-sourcing"><span>Sourcing</span></a>
+    <a href="#persistent-library"><span>Library</span></a>
+    <a href="#content-extraction"><span>Extraction</span></a>
+    <a href="#research-agent"><span>Agent</span></a>
+    <a href="#citations"><span>Citations</span></a>
+    <a href="#extension"><span>Extension</span></a>
+   </div></div>
+  <div class="segment"><a href="#cito-process"><span>Process</span></a>
+   <button class="ruler-toggle" type="button" aria-expanded="false" aria-controls="process-ruler" aria-label="Process subsections"></button>
+   <div id="process-ruler" class="ruler" role="group" aria-label="Process subsections">
+    <a href="#research-thread"><span>Research thread</span></a>
+    <a href="#assumption"><span>Assumption</span></a>
+    <a href="#initial-designs"><span>Initial designs</span></a>
+    <a href="#validation"><span>Validation</span></a>
+    <a href="#revision"><span>Redefinition</span></a>
+    <a href="#how-might-we"><span>How might we</span></a>
+    <a href="#system-architecture"><span>First architecture</span></a>
+    <a href="#document-editor"><span>Document editor</span></a>
+    <a href="#highlights-archive"><span>Highlights</span></a>
+    <a href="#source-tabs"><span>Source tabs</span></a>
+    <a href="#final-architecture"><span>Final architecture</span></a>
+    <a href="#compare-editor"><span>Editor changes</span></a>
+    <a href="#compare-tabs"><span>Tab changes</span></a>
+    <a href="#reference-manager"><span>References</span></a>
+    <a href="#chat-iterations"><span>Chat iterations</span></a>
+   </div></div>
+  <div class="segment"><a href="#cito-outcome"><span>Outcome</span></a></div></div>
+</nav>
+<main>
+<section id="cito-intro" aria-labelledby="title">
+ <figure class="guide-media">
+  <span class="hero-art">
+  <img src="media/cito-2048.webp" srcset="media/cito-1024.webp 1024w, media/cito-2048.webp 2048w, media/cito-2751.webp 2751w" sizes="(max-width: 950px) 87vw, (max-width: 1408px) calc(100vw - 208px), 1200px" width="2751" height="1505" alt="CITO research document with a source library and AI chat" fetchpriority="high">
+  </span>
+ </figure>
+ <div class="project-title" id="project-info">
+  <h1 id="title">CITO</h1>
+  <ul class="tags"><li>#AI Research</li><li>#Web Platform</li><li>#B2C</li></ul>
+ </div>
+ <div class="project-info">
+  <div class="summary">
+   <p>CITO is a <strong>research workspace</strong> where every source lives in one place and a <strong>single persistent AI</strong> follows you everywhere, inside the product and <strong>across the web</strong> through a Chrome extension.</p>
+   <a class="visit" href="https://cito.studio" target="_blank" rel="noopener">Visit Platform <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+  </div>
+ <dl class="meta">
+  <div><dt>Date</dt><dd>November 2025 - May 2026</dd></div>
+  <div><dt>Tools</dt><dd>Figma, Cursor, Codex, Adobe CC</dd></div>
+  <div><dt>Team</dt><dd>x1 Designer / UX Researcher / Front-End <span>(Me)</span><br>x1 Designer / Architecture / Back-End (Aarya)</dd></div>
+ </dl>
+ </div>
+</section>
+<section id="cito-problem" class="chapter" aria-labelledby="problem">
+ <div class="reading">
+  <h2 id="problem">Problem</h2>
+  <h3>The context problem for LLMs in research workflows</h3><p>Research still happens across the physical and digital; papers, PDFs, web articles, etc. LLMs have a simple chat interface without much shared context through sessions.</p>
+<p>Cursor solved these problems for coding, how do we do that for research?</p>
+ </div>
+  <figure class="plate"><button class="guide-media" type="button" aria-label="Enlarge Researcher working across multiple screens and paper sources"><img src="media/problem-EMj4iVQj.jpg" width="1469" height="980" loading="lazy" decoding="async" alt="Researcher working across multiple screens and paper sources"></button></figure>
+</section>
+<section id="cito-solution" class="chapter" aria-labelledby="solution">
+ <h2 id="solution">Solution</h2>
+ <div class="unit overview" id="workflow">
+ <div class="reading"><h3>A single workspace across the entire research process.</h3><div><p>Keep a persistent research library, attach the right context in seconds, and write with citations that stay connected to real sources. CITO aids you across the entire process from sourcing &amp; research to submission.</p></div></div>
+ <figure class="movie guide-media">
+ <video aria-label="CITO workflow" width="3840" height="952" muted playsinline loop preload="none" controls src="media/general-video-4Qv7HrFk.mp4"></video>
+ <button class="transport" type="button" hidden aria-label="Play CITO workflow" data-name="CITO workflow"></button>
+</figure>
+ </div>
+ <div id="academic-sourcing" class="unit demo feature">
+  <div class="reading"><h3><span>Feature 01 :</span> Academic sourcing</h3><div><p>Start with academic sources (e.g. ACM, IEEE Xplore, arXiv) then add the sources you trust. Build a reading list that surfaces the most relevant work, the most cited papers, and the foundational “giants” behind them.</p></div></div>
+  <figure class="movie guide-media">
+ <video aria-label="Academic sourcing" width="1810" height="1080" muted playsinline loop preload="none" controls src="media/feature-01-video-jP1x4XH4.mp4"></video>
+ <button class="transport" type="button" hidden aria-label="Play Academic sourcing" data-name="Academic sourcing"></button>
+</figure>
+ </div>
+ <div id="persistent-library" class="unit demo feature">
+  <div class="reading"><h3><span>Feature 02 :</span> Persistent library + direct referencing through @ mentions</h3><div><p>Upload once and reuse every PDF, photo, web highlight, and annotation lives in your workspace.</p>
+<p>Type @ to instantly attach a source (or a single highlight) into any chat or document.</p></div></div>
+  <figure class="movie guide-media">
+ <video aria-label="Persistent library + direct referencing through @ mentions" width="1670" height="1080" muted playsinline loop preload="none" controls src="media/feature-02-video-r0mQ9Jk3.mp4"></video>
+ <button class="transport" type="button" hidden aria-label="Play Persistent library + direct referencing through @ mentions" data-name="Persistent library + direct referencing through @ mentions"></button>
+</figure>
+ </div>
+ <div id="content-extraction" class="unit demo feature">
+  <div class="reading"><h3><span>Feature 03 :</span> Content Extraction from PDFs &amp; Images</h3><div><p>Bring your physical and digital notes together. CITO extracts printed text, handwriting, and diagrams from PDFs &amp; images, then generates descriptions so your notes become searchable, quotable context.</p></div></div>
+  <figure class="movie guide-media">
+ <video aria-label="Content Extraction from PDFs &amp; Images" width="1670" height="1080" muted playsinline loop preload="none" controls src="media/feature-03-video-OHsnDLM9.mp4"></video>
+ <button class="transport" type="button" hidden aria-label="Play Content Extraction from PDFs &amp; Images" data-name="Content Extraction from PDFs &amp; Images"></button>
+</figure>
+ </div>
+ <div id="research-agent" class="unit demo feature">
+  <div class="reading"><h3><span>Feature 04 :</span> Research agent</h3><div><p>Agents plan, search, read, and synthesize before they write. Get structured, academically-toned answers that are grounded in your sources, not just a fast guess.</p></div></div>
+  <figure class="movie guide-media">
+ <video aria-label="Research agent" width="1670" height="1080" muted playsinline loop preload="none" controls src="media/feature-04-video-VxY9uRjT.mp4"></video>
+ <button class="transport" type="button" hidden aria-label="Play Research agent" data-name="Research agent"></button>
+</figure>
+ </div>
+ <div id="citations" class="unit demo feature">
+  <div class="reading"><h3><span>Feature 05 :</span> Inline Citations &amp; Bibliography Manager</h3><div><p>Press [ to cite from your reference library. CITO inserts and reorders inline citations, keeps references consistent, and supports collaborative writing with export-ready formatting (PDF/DOCX).</p></div></div>
+  <figure class="movie guide-media">
+ <video aria-label="Inline Citations &amp; Bibliography Manager" width="1670" height="1080" muted playsinline loop preload="none" controls src="media/feature-05-video-wrQDM6WN.mp4"></video>
+ <button class="transport" type="button" hidden aria-label="Play Inline Citations &amp; Bibliography Manager" data-name="Inline Citations &amp; Bibliography Manager"></button>
+</figure>
+ </div>
+ <div id="extension" class="unit demo feature">
+  <div class="reading"><h3><span>Feature 06 :</span> Chrome Extension for web source curation</h3><div><p>Highlight any text on the web and save it to your workspace with an optional note.</p>
+<p>Keep web annotations under the same roof as your papers, photos, and drafts.</p></div></div>
+  <figure class="movie guide-media">
+ <video aria-label="Chrome Extension for web source curation" width="3340" height="2160" muted playsinline loop preload="none" controls src="media/feature-04-video-c3Y89GDJ.mp4"></video>
+ <button class="transport" type="button" hidden aria-label="Play Chrome Extension for web source curation" data-name="Chrome Extension for web source curation"></button>
+</figure>
+ </div>
+</section>
+<section id="cito-process" class="chapter" aria-labelledby="process">
+ <h2 id="process">Process &amp; Iterations</h2>
+ <div id="research-thread" class="unit demo thread">
+  <div class="reading"><h3>The Problem that started everything</h3><div><p>For my Master of Design thesis at UC Berkeley, I wanted to tackle the overwhelming experience people face when using LLM platforms to conduct research.</p>
+<p>It is no surprise that researchers already use LLMs. According to a study in Cornell University, 81% of researchers worldwide have incorporated AI in their process. But what does it look like when they use platforms like ChatGPT, Perplexity, Claude etc?</p></div>
+   <picture><source media="(max-width:809px)" srcset="media/txt-l4kSy4CQ.png"><img data-paper="thread" src="media/txt-2e7XMUul.png" width="606" height="219" loading="lazy" decoding="async" alt="An average LLM chat thread of a researcher"></picture>
+  </div>
+   <figure class="movie guide-media">
+ <div class="video-crop"><video aria-label="Research chat thread" width="3298" height="1956" muted playsinline loop preload="none" controls src="media/img-video-ohHxf0gE.mp4"></video></div>
+ <button class="transport" type="button" hidden aria-label="Play Research chat thread" data-name="Research chat thread"></button>
+</figure>
+ </div>
+ <div id="assumption" class="unit">
+  <div class="reading"><h3>The Assumption</h3><div><p>The problem led me to assume that the problem that most researchers face is the overwhelming amount of LLM text they have to swallow while conducting research. Thus, the solution I had in mind was to provide visual guidance to aid users to keep track of their research flow.</p></div></div>
+  <dl class="pair notes">
+   <div>
+    <dt>Assumed Problem</dt>
+    <dd>Researchers are overwhelmed with <span class="circled">LLM text</span> and lose track of their research</dd>
+   </div>
+   <div>
+    <dt>Assumed Solution</dt>
+    <dd><span class="pencil">Visual Guidance</span> for users to keep track of their research</dd>
+   </div>
+  </dl>
+ </div>
+ <div id="initial-designs" class="unit">
+  <div class="reading"><h3>The Initial Designs</h3><div><p>The initial idea I had was to leverage the white margins that existed on each side of every LLM platform. This allowed space to inject small blocks of summarized content for each generated answer by the LLM.</p>
+<p>Moreover, each block could be connected to visually convey how the flow of the chat thread is organized.</p></div></div>
+  <div class="twins">
+   <figure class="plate"><button class="guide-media" type="button" aria-label="Enlarge Visual guides in a chat margin"><img src="media/initial-design-A44nL2GE.jpg" width="1776" height="1332" loading="lazy" decoding="async" alt="Visual guides in a chat margin"></button><figcaption>The visual guides injected on the side margins of LLM platforms</figcaption></figure>
+   <figure class="plate"><button class="guide-media" type="button" aria-label="Enlarge Question tree within a thread"><img src="media/initial-design-73LaC6CW.jpg" width="1776" height="1332" loading="lazy" decoding="async" alt="Question tree within a thread"></button><figcaption>The nodes visualizing the flow of the line of questioning in each thread</figcaption></figure>
+  </div>
+ </div>
+ <div id="validation" class="unit">
+  <h3>User Research for Validation</h3>
+  <div class="validation">
+   <figure class="plate"><button class="guide-media" type="button" aria-label="Enlarge Remote interviews with researchers"><img src="media/research-vOSFh5G8.png" width="3320" height="2198" loading="lazy" decoding="async" alt="Remote interviews with researchers"></button></figure>
+   <div><p class="desktop">I conducted user interviews with 14 Ph.D candidates &amp; researchers. These were the main takeaways.</p><p class="mobile">I conducted user interviews with 14 Ph.D candidates &amp; researchers who use AI in their research workflows to validate my assumptions. These were the main takeaways.</p>
+    <ul><li>LLM platform users are NOT looking for visual guidance to keep track of their research.</li><li>PhD candidates go over 300+ sources while writing research papers, making it difficult to keep track of why each source had significance.</li><li>Researchers have to constantly feed the context of their research paper draft to AI platforms, due to the lack of direct LLM access to their paper.</li><li>Organization across sources is overwhelming when sources exist both digitally and physically.</li></ul>
+   </div>
+  </div>
+ </div>
+ <div id="revision" class="unit">
+  <div class="reading"><h3>The Problem Redefinition</h3><div><p>The user research proved that my assumptions were inaccurate. Researchers were not asking for visual guidance of their research flow. The actual problem was the loss of the context &amp; intent of each source buried in hundreds of sources across countless platforms.</p></div></div>
+  <dl class="pair notes">
+   <div>
+    <dt>Assumed Problem</dt>
+    <dd>Researchers are overwhelmed with <span class="circled">LLM text</span> and lose track of their research</dd>
+   </div>
+   <div>
+    <dt>Actual Problem</dt>
+    <dd>User <span class="pencil">intent &amp; context</span> gets lost across scattered research sources</dd>
+   </div>
+  </dl>
+ </div>
+ <div id="how-might-we" class="unit">
+  <h3>How Might We</h3>
+  <figure class="plate"><button class="guide-media" type="button" aria-label="Enlarge How might we gather scattered physical and digital sources into one shared platform?"><span class="artwork question"><img data-paper="question" src="media/how-might-we-fGSbumjI.png" width="2000" height="690" loading="lazy" decoding="async" alt="Gather scattered physical and digital sources into one shared platform, so researchers can synthesize, think, and write in a single workspace context?"></span></button></figure>
+ </div>
+ <div id="system-architecture" class="unit iteration">
+  <p class="iteration-label">1st Iteration</p>
+  <div class="reading"><h3>System Architecture</h3><div><p>The overall system architecture mainly utilizes 2 APIs.</p>
+<p>The Perplexity API : the research agent, scraping across online sources to find relevant data to the user's attached sources &amp; inquiries.</p>
+<p>The GPT 4.1 Nano API : the document writing agent, placing the research output into the built-in document writing platform.</p></div></div>
+  <figure class="plate"><button class="guide-media architecture" type="button" aria-label="Enlarge First iteration system architecture"><img src="media/system-architecture.svg?v=2" width="1800" height="1000" loading="lazy" decoding="async" alt="First iteration system architecture"></button></figure>
+ </div>
+ <div id="document-editor" class="unit">
+  <div class="reading"><h3>Built-in Research Document Editor</h3><div><p>Users interact with the chat interface on the left to command research inquiries to the agent. They can approve research outputs directly into the built-in document editor, sharing the context of the entire document and the research sources used.</p></div></div>
+  <figure class="plate"><button class="guide-media" type="button" aria-label="Enlarge First document editor with chat on the left"><span class="artwork screen"><img src="media/1st-iteration-doc-edit-cfk7O5Mn.jpg" width="2268" height="1238" loading="lazy" decoding="async" alt="First document editor with chat on the left"></span></button></figure>
+ </div>
+ <div id="highlights-archive" class="unit">
+  <div class="reading"><h3>Research Source Highlights Archive</h3><div><p>Users can highlight content from PDF files, other documents, web sources (via chrome extension), and physical papers with a note describing the intent of its usage. These highlights are directly attachable into the chat interface as references with its context.</p></div></div>
+  <figure class="plate"><button class="guide-media" type="button" aria-label="Enlarge Highlights archive and contextual references"><span class="artwork archive"><img src="media/1st-iteration-highlights-archive-1R6r0ztW.png" width="2304" height="1523" loading="lazy" decoding="async" alt="Highlights archive and contextual references"></span></button></figure>
+ </div>
+ <div id="source-tabs" class="unit">
+  <div class="reading"><h3>Research Source Tabs</h3><div><p>Multiple tabs can be opened to directly view each source format (other document entries, web sources, physical sources etc) so users do not have to constantly switch between other platforms.</p></div></div>
+  <figure class="plate"><button class="guide-media" type="button" aria-label="Enlarge Research source tabs"><span class="artwork screen"><img src="media/1st-iteration-source-tabs-Q6A4evOF.jpg" width="2304" height="1238" loading="lazy" decoding="async" alt="Research source tabs"></span></button></figure>
+ </div>
+ <div id="final-architecture" class="unit iteration">
+  <p class="iteration-label">Final Iteration</p>
+  <div class="reading"><h3>System Architecture</h3><div><p>The system architecture was further developed in detail to mimic the process of actual researchers so that platform is more catered to the end-to-end research process than just a simple Q&amp;A chatbot.</p></div></div>
+  <figure class="plate"><button class="guide-media" type="button" aria-label="Enlarge Final system architecture"><img src="media/final-iteration-sys-Gq4nK13V.png" width="2283" height="1185" loading="lazy" decoding="async" alt="Final system architecture"></button></figure>
+ </div>
+ <div id="compare-editor" class="unit">
+  <div class="reading"><h3>Iterated Built-in Research Document Editor</h3><div><p>Users faced confusion with the divided sidebars existing both on the left &amp; right, as well as the chat interface being placed on the left. As the main task of the workspace is document editing &amp; browsing, it was more natural in terms of usability to position the chat interface on the right side. Also all source tabs were combined to the left side bar for better organization.</p></div></div>
+  <figure class="comparison">
+ <div class="compare-box guide-media" style="--split:50%">
+ <img loading="lazy" src="media/image-comparison-slider-background-image-y1xJoPpz.png" alt="After" width="2268" height="1365">
+ <img class="before" loading="lazy" src="media/image-comparison-slider-background-image-fvZreUcG.jpg" alt="Before" width="2268" height="1365">
+ <span class="compare-shade" aria-hidden="true"></span>
+ <span class="handle" aria-hidden="true"><svg viewBox="0 0 44 24"><path d="m15 6-6 6 6 6m14-12 6 6-6 6"/></svg></span>
+ <span class="compare-labels" aria-hidden="true"><span>Before</span><span>After</span></span>
+ <span class="compare-tip" id="editor-hint">Drag to compare</span>
+ <input type="range" min="0" max="100" value="50" aria-describedby="editor-hint" aria-label="Drag to compare Iterated Built-in Research Document Editor">
+ </div>
+</figure>
+ </div>
+ <div id="compare-tabs" class="unit">
+  <div class="reading"><h3>Iterated Research Source Tabs</h3><div><p>The list of sources could be displayed in a more compact manner as sources are incredibly large in number. Each source in the previous source took too much space whereas the iterated version allowed dozens of more sources to be displayed at once with the essential info. Users could also locate each source by typing in the chat interface with a preview of the content of each source.</p></div></div>
+  <figure class="comparison">
+ <div class="compare-box guide-media" style="--split:50%">
+ <img loading="lazy" src="media/image-comparison-slider-background-image-16EnmfJD.jpg" alt="After" width="2268" height="1365">
+ <img class="before" loading="lazy" src="media/image-comparison-slider-background-image-oY45seMN.jpg" alt="Before" width="2268" height="1365">
+ <span class="compare-shade" aria-hidden="true"></span>
+ <span class="handle" aria-hidden="true"><svg viewBox="0 0 44 24"><path d="m15 6-6 6 6 6m14-12 6 6-6 6"/></svg></span>
+ <span class="compare-labels" aria-hidden="true"><span>Before</span><span>After</span></span>
+ <span class="compare-tip" id="tabs-hint">Drag to compare</span>
+ <input type="range" min="0" max="100" value="50" aria-describedby="tabs-hint" aria-label="Drag to compare Iterated Research Source Tabs">
+ </div>
+</figure>
+ </div>
+ <div id="reference-manager" class="unit">
+  <div class="reading"><h3>Reference Manager</h3><div><p>References matter significantly to researchers. Research conducted by the agent automatically tags all the sources it has used and adds them to the reference list. Users may also add new references manually.</p></div></div>
+  <div class="twins references">
+   <figure class="plate">
+    <button class="guide-media" type="button" aria-label="Enlarge Add New Reference in the document editor">
+     <span class="artwork reference-window add-reference"><img src="media/final-ref-manager-wh3o8esi.jpg" width="2400" height="1444" loading="lazy" decoding="async" alt="Add New Reference form with manual, DOI, and BibTeX entry">
+       <img src="media/final-ref-manager-wh3o8esi.jpg" width="2400" height="1444" loading="lazy" decoding="async" class="sharp-popup" alt="">
+       <img src="media/final-ref-manager-wh3o8esi.jpg" width="2400" height="1444" loading="lazy" decoding="async" class="sharp-button" alt=""></span>
+    </button>
+   </figure>
+   <figure class="plate">
+    <button class="guide-media" type="button" aria-label="Enlarge References Manager in the document editor">
+     <span class="artwork reference-window"><img src="media/final-ref-manager-hqZdtqUG.jpg" width="2400" height="1444" loading="lazy" decoding="async" alt="References Manager showing citations and document cross-references">
+       <img src="media/final-ref-manager-hqZdtqUG.jpg" width="2400" height="1444" loading="lazy" decoding="async" class="sharp-popup" alt="">
+       <img src="media/final-ref-manager-hqZdtqUG.jpg" width="2400" height="1444" loading="lazy" decoding="async" class="sharp-button" alt=""></span>
+    </button>
+   </figure>
+  </div>
+ </div>
+ <div id="chat-iterations" class="unit">
+  <div class="reading"><h3>Chat Interface Iterations</h3><div><p>The chat interface went through multiple iterations.</p></div></div>
+  <div class="chat-grid">
+   <figure class="chat-step">
+    <figcaption>Iteration A</figcaption>
+    <button class="guide-media" type="button" aria-label="Iteration A design notes" aria-expanded="false" aria-controls="note-iteration-a" aria-describedby="note-iteration-a-text"><img src="media/final-chat-interface-iterations-BDBsMKZ8.jpg" width="666" height="1365" loading="lazy" decoding="async" alt="Iteration A"></button>
+    <div class="chat-note" id="note-iteration-a" hidden>
+     <p id="note-iteration-a-text">Positioning on the left side bar led to disorganized chat interactions and the reference attachment UI was not scalable for long file names.</p>
+     <button type="button" aria-label="Close design notes">×</button>
+    </div>
+   </figure>
+   <figure class="chat-step">
+    <figcaption>Iteration B</figcaption>
+    <button class="guide-media" type="button" aria-label="Iteration B design notes" aria-expanded="false" aria-controls="note-iteration-b" aria-describedby="note-iteration-b-text"><img src="media/final-chat-interface-iterations-P5PQj8p7.jpg" width="600" height="1365" loading="lazy" decoding="async" alt="Iteration B"></button>
+    <div class="chat-note" id="note-iteration-b" hidden>
+     <p id="note-iteration-b-text">Positioned the chatbox at the top to reduce the mouse travel between creating a new chat and the chatbox. However, it reduces the amount of displayable text of the chat thread and creating a new chat was not an interaction that occurred often enough to justify the approach.</p>
+     <button type="button" aria-label="Close design notes">×</button>
+    </div>
+   </figure>
+   <figure class="chat-step">
+    <figcaption>Iteration C</figcaption>
+    <button class="guide-media" type="button" aria-label="Iteration C design notes" aria-expanded="false" aria-controls="note-iteration-c" aria-describedby="note-iteration-c-text"><img src="media/final-chat-interface-iterations-PM9U0w9Q.jpg" width="600" height="1365" loading="lazy" decoding="async" alt="Iteration C"></button>
+    <div class="chat-note" id="note-iteration-c" hidden>
+     <p id="note-iteration-c-text">Added the feature to directly reference sources using '@' but this popup required users to remember the format of the reference.</p>
+     <button type="button" aria-label="Close design notes">×</button>
+    </div>
+   </figure>
+   <figure class="chat-step">
+    <figcaption>Iteration D</figcaption>
+    <button class="guide-media" type="button" aria-label="Iteration D design notes" aria-expanded="false" aria-controls="note-iteration-d" aria-describedby="note-iteration-d-text"><img src="media/final-chat-interface-iterations-GE8M1Hqk.jpg" width="600" height="1365" loading="lazy" decoding="async" alt="Iteration D"></button>
+    <div class="chat-note" id="note-iteration-d" hidden>
+     <p id="note-iteration-d-text">Detailed steps in which the research agent follows are displayed (inspired by Cursor).</p>
+     <button type="button" aria-label="Close design notes">×</button>
+    </div>
+   </figure>
+   <figure class="chat-step">
+    <figcaption>Annotation Tab</figcaption>
+    <button class="guide-media" type="button" aria-label="Annotation Tab design notes" aria-expanded="false" aria-controls="note-annotation-tab" aria-describedby="note-annotation-tab-text"><img src="media/final-chat-interface-iterations-Ab0hoH5r.jpg" width="600" height="1365" loading="lazy" decoding="async" alt="Annotation Tab"></button>
+    <div class="chat-note" id="note-annotation-tab" hidden>
+     <p id="note-annotation-tab-text">Added the list of annotations multiple users add on documents (inspired by Google Docs).</p>
+     <button type="button" aria-label="Close design notes">×</button>
+    </div>
+   </figure>
+  </div>
+  <p class="chat-hint">Hover over and click each image to view details</p>
+ </div>
+</section>
+<section id="cito-outcome" class="chapter" aria-labelledby="outcome">
+ <h2 id="outcome">Outcome &amp; Takeaways</h2>
+ <ul class="results">
+  <li>CITO is <strong>production-complete</strong> &amp; pre-launch featuring 5+ features.</li>
+  <li><strong>Full end-to-end role</strong> of product development including Ideation, User Research, Design, and Deployment.</li>
+  <li><strong>90% sign-up intention rate</strong> recorded through 52 user surveys.</li>
+ </ul>
+ <div class="gallery">
+ <figure class="plate photo"><button class="guide-media" type="button" aria-label="Enlarge CITO project photo one"><img src="media/outcome-takeaways-gFee7ifS.jpg" width="5712" height="4284" loading="lazy" decoding="async" alt="CITO project photo one"></button></figure>
+ <figure class="plate photo"><button class="guide-media" type="button" aria-label="Enlarge CITO project photo two"><img src="media/outcome-takeaways-cWgwXTVM.jpg" width="5712" height="4284" loading="lazy" decoding="async" alt="CITO project photo two"></button></figure>
+ <figure class="plate photo"><button class="guide-media" type="button" aria-label="Enlarge CITO project photo three"><img src="media/outcome-takeaways-I036rd7H.png" width="3024" height="2444" loading="lazy" decoding="async" alt="CITO project photo three"></button></figure>
+ </div>
+ <div class="closing"><p>You can visit the CITO platform and check it out for yourself!</p><a class="visit" href="https://www.cito.studio" target="_blank" rel="noopener">Visit Platform <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a></div>
+</section>
+</main>
+<footer><small>Copyright©2026. All right reserved Sun-Q Kim</small><a href="#cito-intro">Back To Top ↑</a></footer>
+<dialog aria-label="Enlarged image">
+ <button type="button" aria-label="Close image"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+ <span class="artwork"><img alt=""></span>
+</dialog>
+<span id="project-ready" hidden></span>
+</body>
+</html>

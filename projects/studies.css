@@ -1,0 +1,104 @@
+/* Layouts for long-form case studies, using the same chapter grid as CITO. */
+.case-intro{padding-top:var(--anchor)}
+.case-intro+.chapter{--rule-offset:calc(var(--intro-space) / 2);margin-top:var(--intro-space)}
+h4{font-size:18px;font-weight:500;line-height:1.3;letter-spacing:-.02em;margin-bottom:12px;text-wrap:pretty}
+.unit>.demo,.unit>.sequence,.unit>.library,.unit>.photo-grid,.unit>.review,.unit>.results,.stats,.benefits,.question-line{margin-top:48px}
+.unit>:first-child{margin-top:0}
+.unit.demo>.plate,.unit.demo>.sequence,.results li:first-child{margin-top:0}
+.reading>.results,.reading>.review{margin-top:24px}
+.screen-shot img{outline:1px solid #19141424;outline-offset:-1px}
+.screen-shot .guide-media img,.demo .movie video{border-radius:10px}
+.diagram.movie{position:relative}
+.diagram.movie:not(:has(canvas)){mix-blend-mode:multiply}
+.diagram .guide-media img{border-radius:0}
+.stats,.benefits,.review,.photo-grid,.library{display:grid;gap:32px;align-items:start}
+.stats{grid-template-columns:repeat(6,1fr);gap:16px}
+.stats div,.benefits div,.review>div{padding-top:16px;border-top:1px dashed var(--rule)}
+.stats dt{font-size:14px;color:var(--copy);font-weight:400}
+.stats dd{font-size:24px;letter-spacing:-.035em;margin-top:6px}
+.benefits,.photo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.photo-grid{gap:20px}
+.photo-grid img{border-radius:12px}
+.library{grid-template-columns:minmax(0,2.25fr) minmax(0,1fr);align-items:center;gap:6%}
+.review{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reading .review{grid-template-columns:1fr;gap:24px}
+.step-copy p+p{margin-top:24px}
+.question-line{font-size:clamp(22px,2vw,30px);line-height:1.3;max-width:38em;color:#955858;letter-spacing:-.035em}
+@media(max-width:1000px){
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .benefits,.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:809px){
+ .unit>:is(.demo,.sequence,.library,.photo-grid,.review,.results,.stats,.benefits,.question-line):not(:first-child){margin-top:32px}
+ .review,.library{grid-template-columns:1fr;gap:24px}
+ .library>.plate+ .plate{width:min(80%,360px);margin:auto}
+ .stats dd{font-size:20px}
+ .photo-grid{gap:14px}
+}
+@media(max-width:520px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .benefits{gap:22px 16px}
+ .benefits p{font-size:14px;line-height:1.4}
+}
+
+/* Trace the two overlapping windows and keep the page grid visible outside them. */
+#melange-intro{--windows:url("melange/media/hero-mask.svg")}
+#microsoft-intro{--windows:url("microsoft/media/hero-mask.svg")}
+:is(#melange-intro,#microsoft-intro)>.guide-media{filter:drop-shadow(0 4px 10px #17141117)}
+:is(#melange-intro,#microsoft-intro)>.guide-media img{
+ -webkit-mask:var(--windows) center/100% 100% no-repeat;
+ mask:var(--windows) center/100% 100% no-repeat;
+}
+.foundry.playing .transport:not(:focus-visible){opacity:0}
+.findings,.feedback{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 6%;margin-top:48px}
+.findings>div,.counts>div{border-top:1px dashed var(--rule);padding-top:20px}
+.counts strong{display:block;font-size:clamp(40px,5vw,72px);line-height:1.2;letter-spacing:-.05em;color:#955858;margin-bottom:6px}
+.counts+.closing{margin-top:36px}
+.feedback{grid-template-columns:2fr 3fr;gap:24px}
+.feedback-notes{width:min(100%,900px);display:grid;gap:24px;margin:40px auto 0}
+.feedback img,.feedback-notes img{border-radius:8px}
+@media(max-width:809px){
+ .findings,.feedback{grid-template-columns:1fr;gap:24px;margin-top:32px}
+ .feedback-notes{margin-top:24px}
+}
+
+/* E-Pit pairs the charging experience with the mobile product. */
+#hyundai-intro .summary{align-items:start}
+.proposal,.phones{display:grid;align-items:start;gap:28px}
+.proposal{grid-template-columns:1.6fr 1fr;gap:8%}
+.proposal .results{margin-block:16px 28px}
+.proposal .plate{margin-top:40px}
+.mobile-demo{width:min(100%,320px);justify-self:center}
+.mobile-demo video,.phones .guide-media img{background:transparent;border-radius:0}
+.reading p+h4{margin-top:26px}
+.station .plate{margin:20px 0 24px}
+.phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:6%;margin:48px auto 0;max-width:1000px}
+@media(max-width:809px){
+ .proposal{grid-template-columns:1fr;gap:32px}
+ .phones{margin-top:32px;gap:4%}
+ .phones figcaption{font-size:13px}
+ .mobile-demo{width:min(80%,300px)}
+}
+@media(max-width:540px){
+ .phones{grid-template-columns:1fr;gap:32px;max-width:240px}
+}
+
+/* Only the space surrounding the interview windows is transparent. */
+.interview-windows{filter:drop-shadow(0 3px 6px #17141115)}
+.interview-windows img{
+ -webkit-mask:url("microsoft/media/interviews-mask.svg") center/100% 100% no-repeat;
+ mask:url("microsoft/media/interviews-mask.svg") center/100% 100% no-repeat;
+}
+
+/* Include the chapter label when a deep link points to the first subsection. */
+.chapter>h2+.unit{scroll-margin-top:calc(var(--anchor) + 40px)}
+
+/* Original ZETIC benefit symbols, drawn in the chapter accent. */
+#on-device .benefits svg{
+ display:block;width:28px;height:28px;margin-bottom:14px;
+ color:var(--portfolio-red);fill:none;stroke:currentColor;stroke-width:1.5;
+ stroke-linecap:round;stroke-linejoin:round;
+}
+.diagram.movie video{background:transparent;border-radius:0}
+.diagram.movie video:has(+canvas){opacity:0}
+.diagram.movie canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

@@ -1,7 +1,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://www.sqkim.design/</loc></url>
-<url><loc>https://www.sqkim.design/projects/cito</loc></url>
-<url><loc>https://www.sqkim.design/projects/hyundai</loc></url>
-<url><loc>https://www.sqkim.design/projects/melange</loc></url>
-<url><loc>https://www.sqkim.design/projects/microsoft</loc></url>
+<url><loc>https://www.sqkim.design/projects/cito/overview/</loc></url>
+<url><loc>https://www.sqkim.design/projects/cito/</loc></url>
+<url><loc>https://www.sqkim.design/projects/microsoft/</loc></url>
+<url><loc>https://www.sqkim.design/projects/melange/</loc></url>
+<url><loc>https://www.sqkim.design/projects/hyundai/</loc></url>
 </urlset>

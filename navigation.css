@@ -1,0 +1,140 @@
+.with-nav .test{top:auto;right:var(--side);bottom:24px;transform:none;box-shadow:0 4px 20px #14131310}
+.with-nav .bar-demo{font-weight:500;background:#f2e6e6}
+.nav-study{position:fixed;z-index:6;inset-inline:var(--side);pointer-events:none;top:clamp(20px,5svh,60px);font-size:clamp(14px,1.14vw,16px);font-weight:500;letter-spacing:-.025em}
+.nav-study:not([hidden]){display:flex;justify-content:space-between;align-items:center}
+.nav-study>*{pointer-events:auto}
+.sqk-home{
+ --size:clamp(41px,calc(3.5vw + 4px),48px);
+ --radius:calc(var(--size) * .21);
+ --offset:5px;
+ position:relative;flex:none;display:grid;place-items:center;
+ width:var(--size);height:var(--size);border-radius:var(--radius);
+}
+/* The glass, outline and lettering share a center without clipping one another. */
+.sqk-home:before,.sqk-home:after{content:"";position:absolute}
+.sqk-home:before{
+ inset:calc(-1 * var(--offset));border-radius:calc(var(--radius) + var(--offset));
+ background:linear-gradient(155deg,#ffffff92,transparent 52%,#ffffff40),#ffffff73;
+ -webkit-backdrop-filter:blur(10px) saturate(135%);backdrop-filter:blur(10px) saturate(135%);
+ box-shadow:0 4px 14px #24122112,0 1px 3px #2d182311,0 0 0 .75px #49333d28,
+   inset 1px 1.5px 2px #fffe,inset -1px -1px 2px #fff9,inset 0 -3px 6px #3c253112;
+ opacity:var(--glass,0);
+}
+.sqk-home:after{inset:0;border-radius:inherit;border:1px solid currentColor}
+.sqk-home svg{position:relative;width:calc(var(--size) - 4px);height:auto;display:block}
+.with-nav .intro{top:21.5svh}
+.with-nav .intro header{position:static;line-height:1.2;gap:1.1em;margin-bottom:clamp(14px,2.4svh,30px)}
+.with-nav .intro.name-below header{margin:clamp(14px,2.4svh,30px) 0 0}
+.with-nav .intro p{margin-top:clamp(16px,2.9svh,34px)}
+.with-nav .actions{margin-top:clamp(20px,6.3svh,84px)}
+.compare-nav:not([hidden]){display:flex;align-items:center;border-right:1px solid #15151525;padding-right:8px;margin-right:3px}
+.with-nav .test .compare-nav select{padding-inline:9px 3px}
+.top-bar{display:flex;align-items:center;padding:5px;border-radius:40px;box-shadow:0 5px 15px #2116160a,0 1px 3px #21161606,inset 0 0 0 1px #27222224;background:rgba(252,252,251,.75);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+[data-surface=glass] .top-bar{
+ background:linear-gradient(164deg,#ffffff9c 0%,#ffffff2d 39%,#f2eff021 65%,#ffffff86),#fcfaf931;
+ -webkit-backdrop-filter:blur(13px) saturate(155%);backdrop-filter:blur(13px) saturate(155%);
+ box-shadow:0 8px 24px #24122117,0 2px 5px #2d182316,0 0 0 .75px #49333d35,
+   inset 1px 2px 2px #fff,inset -1px -1.5px 2px #fff9,inset 0 -5px 9px #3c253119;
+}
+[data-surface=glass] .top-bar .email{background:linear-gradient(160deg,#373438ee,#151416f5 70%);box-shadow:inset 0 1px 2px #fff6,0 1px 3px #371c2a28}
+[data-surface=glass] .top-bar .email:hover{background:#141414}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ [data-surface=glass] .top-bar{background-color:#ffffffd9}
+ .sqk-home:before{background-color:#ffffffdf}
+}
+.top-bar :is(button,.email){display:flex;align-items:center;justify-content:center;border-radius:30px;white-space:nowrap;height:40px;padding-inline:clamp(12px,1.26vw,20px);position:relative;transition:background .18s}
+.top-bar button:hover{background:#2116160c}
+.top-bar button[aria-current]{background:#2917170e}
+.top-bar button[aria-current]:after{content:"";position:absolute;bottom:5px;width:4px;height:4px;background:#a46868}
+.top-bar .email{background:#181818;color:white;gap:7px;margin-left:4px;padding-inline:clamp(15px,1.5vw,23px)}
+.top-bar .email:hover{background:#393334}
+.top-bar .insert{position:relative;display:flex;justify-content:flex-end;width:0;flex:none}
+.top-bar .extra{display:flex;flex:none;width:max-content}
+.top-bar .insert[inert] .extra{pointer-events:none}
+.top-bar canvas{position:absolute;right:0;top:0;height:100%;pointer-events:none}
+@media(max-width:900px){
+ .top-bar :is(button,.email){padding-inline:11px}
+}
+@media(max-width:680px),(max-aspect-ratio:11/10){
+ .nav-study{top:clamp(10px,3svh,28px);right:var(--side)}
+ .nav-study:not([hidden]){gap:12px}
+ .sqk-home{--size:40px;--offset:4px}
+ .top-bar{padding:4px;font-size:clamp(11px,2.8vw,14px)}
+ .top-bar :is(button,.email){padding-inline:clamp(4px,1.5vw,11px);height:42px;min-width:42px}
+ .with-nav .intro{top:max(106px,18svh)}
+ .with-nav .intro h1{font-size:min(9.4vw,70px)}
+ .with-nav .intro p{margin-top:2.5svh}
+ .with-nav .actions{margin-top:3svh}
+ .with-nav #work{padding-top:22px}
+ .with-nav .test{bottom:10px;right:50%;transform:translateX(50%)}
+}
+@media(max-width:550px){
+ .with-nav .test{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 16px);border-radius:24px;gap:2px}
+ .compare-nav:not([hidden]){justify-content:center;width:100%;border-right:0;margin:0;padding:0}
+ .with-nav .test button{padding:0 9px}
+ .with-nav .test .compare-nav select{min-height:32px}
+ .nav-study{inset-inline:4vw}
+ .nav-study:not([hidden]){gap:8px}
+ .sqk-home{--size:36px}
+}
+@media(max-width:400px){.top-bar svg{display:none}}
+@media(max-width:360px){
+ .nav-study{inset-inline:2vw}
+ .nav-study:not([hidden]){gap:5px}
+ .top-bar .email span{display:none}
+ .top-bar .email svg{display:block}
+ .top-bar :is(button,.email){min-width:38px;padding-inline:3px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .nav-study{top:12px;inset-inline:4vw;transform:none}
+ .with-nav .intro{top:max(70px,21svh)}
+ .with-nav .intro header{margin-bottom:9px}
+ .with-nav .intro.name-below header{margin-top:9px}
+ .with-nav .intro p{margin-top:10px}
+ .with-nav .actions{margin-top:10px}
+ .with-nav .test{bottom:8px}
+}
+
+/* Leave the lower-right project and page footer clear during playback. */
+.with-nav .test:has(.compare-nav[hidden]){display:none}
+@media(min-width:1024px) and (min-height:660px) and (min-aspect-ratio:11/10) and (prefers-reduced-motion:no-preference){
+ .with-nav .test:has(.compare-nav[hidden]){
+   display:flex;left:calc(var(--side) + 68px);right:auto;top:clamp(20px,5svh,60px);bottom:auto;
+ }
+}
+
+/* The label and both contact actions share one footprint in the glass bar. */
+.top-bar sq-contact{
+ position:relative;display:grid;flex:none;margin-left:4px;min-width:90px;
+}
+.top-bar sq-contact .email{margin:0;width:100%}
+.top-bar sq-contact .email[aria-expanded=true]{pointer-events:none}
+.contact-actions{
+ position:absolute;inset:0;display:flex;align-items:center;justify-content:space-evenly;gap:4px;
+}
+.contact-actions[inert]{pointer-events:none}
+.top-bar .contact-actions a{
+ display:grid;place-items:center;flex:1;height:100%;border-radius:30px;color:#000;
+}
+.contact-actions a:focus-visible{outline:2px solid #171717;outline-offset:2px}
+.contact-actions svg{display:block;width:22px;height:22px}
+.contact-mail svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+@media(max-width:400px){
+ .top-bar sq-contact .email span{display:inline}
+ .top-bar sq-contact .email svg{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .contact-actions svg{transition:transform .16s ease-out}
+ .contact-actions a:is(:hover,:focus-visible) svg{transform:scale(1.08)}
+}
+/* Keep the expanded study inside the phone viewport without shrinking the icons. */
+@media(max-width:415px){
+ .with-nav .nav-study{inset-inline:2vw;gap:6px}
+ .with-nav .top-bar button[data-link]{min-width:36px;padding-inline:3px}
+}
+@media(max-width:360px){
+ .with-nav .nav-study{gap:4px}
+ .with-nav .top-bar button[data-link]{min-width:32px;padding-inline:2px}
+ .with-nav .top-bar .extra button{font-size:10px}
+ .with-nav .top-bar sq-contact{min-width:84px;margin-left:2px}
+}

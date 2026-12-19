@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1284" viewBox="0 0 600 642">
+ <title>EV charging user flow</title>
+ <desc>Interface design covers planning, finding a station and reserving a port. Spatial design begins when the driver uses the station services.</desc>
+ <defs>
+  <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+   <path d="M2 1L7 4L2 7" fill="none" stroke="#656a69" stroke-width="1.4" stroke-linecap="round"/>
+  </marker>
+  <rect id="node" x="-60" y="-15" width="120" height="30" rx="11"/>
+  <rect id="tall" x="-60" y="-19" width="120" height="38" rx="11"/>
+  <rect id="facility" x="-54" y="-19" width="108" height="38" rx="11"/>
+  <style>
+   text{font:500 11px 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.18px;text-anchor:middle;fill:#202426;stroke:none}
+   .secondary{fill:#595d5e;stroke:none}
+   .secondary text{fill:white}
+  </style>
+ </defs>
+ <rect width="600" height="506" rx="15" fill="#f7edd9"/>
+ <rect y="513" width="600" height="129" rx="15" fill="#dcebea"/>
+ <g fill="none" stroke="#656a69" stroke-width="1.15" marker-end="url(#arrow)">
+  <path d="M300 42V60"/>
+  <path d="M300 92V110"/>
+  <path d="M300 93Q300 101 292 101H168Q160 101 160 109V110"/>
+  <path d="M300 93Q300 101 308 101H432Q440 101 440 109V110"/>
+  <path d="M300 142V145Q300 152 293 152H206Q199 152 199 159V163"/>
+  <path d="M300 142V145Q300 152 307 152H394Q401 152 401 159V178"/>
+  <path d="M199 195V207"/><path d="M199 239V251"/><path d="M401 210V225"/>
+  <path d="M199 291V292Q199 298 206 298H293Q300 298 300 305V307" marker-end="none"/>
+  <path d="M401 265V291Q401 298 394 298H307Q300 298 300 305V307"/>
+  <path d="M300 347V350Q300 357 293 357H206Q199 357 199 364V367"/>
+  <path d="M300 347V350Q300 357 307 357H394Q401 357 401 364V367"/>
+  <path d="M199 399V401Q199 408 206 408H293Q300 408 300 415V417" marker-end="none"/>
+  <path d="M401 399V401Q401 408 394 408H307Q300 408 300 415V417"/>
+  <path d="M300 449V468"/>
+  <path d="M300 449Q300 458 292 458H168Q160 458 160 466V468"/>
+  <path d="M300 449Q300 458 308 458H432Q440 458 440 466V468"/>
+  <path d="M500 484H534Q542 484 542 476V202Q542 194 534 194H462"/>
+  <path d="M160 499V503Q160 511 168 511H292Q300 511 300 519" marker-end="none"/>
+  <path d="M300 499V529"/>
+  <path d="M300 561V576H68V588M184 576V588M300 576V588M300 576H532V588M416 576V588" stroke-dasharray="3 2" marker-end="none"/>
+ </g>
+ <g fill="#fff" stroke="#c9c0af" stroke-width=".8">
+  <g class="secondary">
+   <g transform="translate(300 27)"><use href="#node"/><text y="4">Sign Up / Log-in</text></g>
+   <g transform="translate(300 76)"><use href="#node"/><text y="4">Pair Vehicle</text></g>
+   <g transform="translate(160 126)"><use href="#node"/><text y="4">Home</text></g>
+   <g transform="translate(440 126)"><use href="#node"/><text y="4">My Car</text></g>
+  </g>
+  <g transform="translate(300 126)"><use href="#node"/><text y="4">Map</text></g>
+  <g transform="translate(199 179)"><use href="#node"/><text y="4">Search for Destination</text></g>
+  <g transform="translate(199 223)"><use href="#node"/><text y="4">Plan Route</text></g>
+  <g transform="translate(199 271)"><use href="#tall"/><text y="-3">View recommended<tspan x="0" dy="14">EV Station</tspan></text></g>
+  <g transform="translate(401 194)"><use href="#node"/><text y="4">Browse EV Station</text></g>
+  <g transform="translate(401 245)"><use href="#tall"/><text y="-3">View selected EV<tspan x="0" dy="14">Station</tspan></text></g>
+  <g transform="translate(300 327)"><use href="#tall"/><text y="-3">View recommended<tspan x="0" dy="14">EV Station</tspan></text></g>
+  <g transform="translate(199 383)"><use href="#node"/><text y="4">View available ports</text></g>
+  <g transform="translate(401 383)"><use href="#node"/><text y="4">View available services</text></g>
+  <g transform="translate(300 433)"><use href="#node"/><text y="4">View waiting list</text></g>
+  <g transform="translate(160 484)"><use href="#node"/><text y="4">Join Waitlist</text></g>
+  <g transform="translate(300 484)"><use href="#node"/><text y="4">Reserve a Slot</text></g>
+  <g transform="translate(440 484)"><use href="#node"/><text y="4">Browse Other Stations</text></g>
+  <g stroke="#99b9b5">
+   <g transform="translate(300 545)"><rect x="-70" y="-15" width="140" height="30" rx="11"/><text y="4">Use EV Station Services</text></g>
+   <g transform="translate(68 607)"><use href="#facility"/><text y="4">Resting Lounge</text></g>
+   <g transform="translate(184 607)"><use href="#facility"/><text y="4">Family Capsules</text></g>
+   <g transform="translate(300 607)"><use href="#facility"/><text y="-3">Organized<tspan x="0" dy="14">Circulation</tspan></text></g>
+   <g transform="translate(416 607)"><use href="#facility"/><text y="4">Meeting Capsules</text></g>
+   <g transform="translate(532 607)"><use href="#facility"/><text y="-3">Shelter from<tspan x="0" dy="14">Weather</tspan></text></g>
+  </g>
+ </g>
+</svg>

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Pit America — Sun-Q Kim</title>
+<link rel="stylesheet" href="../../navigation.css?v=9">
+<link rel="stylesheet" href="../case.css?v=33">
+<link rel="stylesheet" href="../studies.css?v=8">
+<script type="module" src="../../contact.js?v=4"></script>
+<script src="../case.js?v=18" defer></script>
+<script src="charging.js?v=2" defer></script>
+<link rel="stylesheet" href="charging.css?v=14">
+<link rel="stylesheet" href="../../dither-zoom.css?v=1">
+<link rel="stylesheet" href="../../project-navigation.css?v=3">
+<link rel="expect" href="#project-ready" blocking="render">
+<script src="../../dither-zoom.js?v=1"></script>
+<script src="../../project-navigation.js?v=6" data-project="hyundai"></script>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/png" sizes="16x16" href="/sqk-dark-16.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/sqk-dark-32.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="48x48" href="/sqk-dark-48.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="64x64" href="/sqk-dark-64.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="16x16" href="/sqk-light-16.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/sqk-light-32.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="/sqk-light-48.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="64x64" href="/sqk-light-64.png" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://www.sqkim.design/projects/hyundai/">
+<meta name="description" content="E-Pit America, a mobility experience for electric vehicle charging stations by Hyundai Motor Group.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="E-Pit America — Sun-Q Kim">
+<meta property="og:description" content="E-Pit America, a mobility experience for electric vehicle charging stations by Hyundai Motor Group.">
+<meta property="og:url" content="https://www.sqkim.design/projects/hyundai/">
+<meta property="og:image" content="https://www.sqkim.design/assets/epit-wide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="/analytics.js"></script>
+</head>
+<body>
+<header class="nav-study" data-surface="glass">
+ <a class="sqk-home" href="/" aria-label="Sun-Q Kim, home">
+  <svg viewBox="0 0 512 512" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="25" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M256 47H66.5V143.5H256.5V428.5H66.5V238H256.5M162.5 392V464.5M445.5 238L256.5 333L445 428"/>
+  </svg>
+ </a>
+
+ <nav aria-label="Portfolio" class="top-bar">
+  <a href="/#work">Work</a>
+  <a href="/#about">About</a>
+  <sq-contact><a class="email" href="mailto:sqkim@berkeley.edu">Contact ↗</a></sq-contact>
+ </nav>
+</header>
+<nav class="chapters" aria-label="Case study chapters">
+ <button type="button" class="chapter-menu" aria-expanded="false" aria-controls="chapter-rail">Chapters <span aria-hidden="true">+</span></button>
+ <div id="chapter-rail">
+  <div class="segment"><a href="#hyundai-intro"><span>Intro</span></a>
+  </div>
+  <div class="segment"><a href="#hyundai-process"><span>Process</span></a>
+  </div>
+  <div class="segment"><a href="#hyundai-highlights"><span>Highlights</span></a>
+   <button class="ruler-toggle" type="button" aria-expanded="false" aria-controls="highlights-ruler" aria-label="Highlights subsections"></button>
+   <div id="highlights-ruler" class="ruler" role="group" aria-label="Highlights subsections">
+    <a href="#fieldwork"><span>Fieldwork</span></a>
+    <a href="#proposal"><span>Proposal</span></a>
+   </div>
+  </div>
+  <div class="segment"><a href="#hyundai-problem"><span>Problem</span></a>
+  </div>
+  <div class="segment"><a href="#hyundai-solution"><span>Solution</span></a>
+  </div>
+  <div class="segment"><a href="#hyundai-research"><span>Research</span></a>
+   <button class="ruler-toggle" type="button" aria-expanded="false" aria-controls="research-ruler" aria-label="Research subsections"></button>
+   <div id="research-ruler" class="ruler" role="group" aria-label="Research subsections">
+    <a href="#on-site"><span>On-site research</span></a>
+    <a href="#field-photos"><span>Field photos</span></a>
+    <a href="#categories"><span>Station types</span></a>
+    <a href="#insights"><span>Key insights</span></a>
+    <a href="#personas"><span>Personas</span></a>
+    <a href="#journey"><span>User flow</span></a>
+   </div>
+  </div>
+  <div class="segment"><a href="#hyundai-interface"><span>Interface</span></a>
+   <button class="ruler-toggle" type="button" aria-expanded="false" aria-controls="interface-ruler" aria-label="Interface subsections"></button>
+   <div id="interface-ruler" class="ruler" role="group" aria-label="Interface subsections">
+    <a href="#service"><span>Service problem</span></a>
+    <a href="#guidelines"><span>Design guidelines</span></a>
+    <a href="#planning"><span>Route planning</span></a>
+    <a href="#waitlist"><span>Waitlist</span></a>
+    <a href="#amenities"><span>Amenities</span></a>
+   </div>
+  </div>
+  <div class="segment"><a href="#hyundai-spatial"><span>Spatial</span></a>
+   <button class="ruler-toggle" type="button" aria-expanded="false" aria-controls="spatial-ruler" aria-label="Spatial subsections"></button>
+   <div id="spatial-ruler" class="ruler" role="group" aria-label="Spatial subsections">
+    <a href="#space"><span>Spatial problems</span></a>
+    <a href="#station-plan"><span>Station plan</span></a>
+    <a href="#renderings"><span>Renderings</span></a>
+   </div>
+  </div>
+  <div class="segment"><a href="#hyundai-takeaways"><span>Takeaways</span></a>
+  </div>
+ </div>
+</nav>
+<svg class="diagram-filters" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <!-- Re-ink the white rules and lettering without shifting the blue station models or gray zones. -->
+  <filter id="ink" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+   <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 6 6 0 -17" result="whites"/>
+   <feFlood flood-color="#414549" result="ink-color"/>
+   <feComposite in="ink-color" in2="whites" operator="in" result="rules"/>
+   <feComposite in="rules" in2="SourceGraphic" operator="atop"/>
+  </filter>
+  <!-- Exclude printed labels from the original plan, preserving its leader lines. -->
+  <clipPath id="plan-art" clipPathUnits="objectBoundingBox">
+   <path transform="scale(0.00117647 0.00165289)" clip-rule="evenodd"
+    d="M0 0H851V606H0Z M0 0H356V43H0Z M0 44H317V68H0Z M0 69H300V89H0Z M0 90H283V109H0Z
+       M451 0H850V44H451Z M499 45H850V67H499Z M538 68H850V91H538Z
+       M0 140H133V200H0Z M0 280H133V365H0Z M684 282H850V327H684Z
+       M603 441H815V465H603Z M639 465H817V514H639Z"/>
+  </clipPath>
+ </defs>
+</svg>
+<main>
+<section id="hyundai-intro" class="case-intro" aria-labelledby="title">
+ <figure class="guide-media"><img src="media/project-summary-E3fkEFvq.jpg" width="2004" height="954" alt="Hyundai E-Pit mobile screens and charging station concept" fetchpriority="high"></figure>
+ <div class="project-title" id="project-info">
+  <h1 id="title">E-Pit America</h1>
+  <ul class="tags"><li>#Electric Vehicle</li><li>#Mobile UI</li><li>#B2C</li><li>#Mobility</li></ul>
+ </div>
+ <div class="project-info">
+  <div class="summary"><div><h4>IONIQ EV Charging Experience</h4><p>This project aims to derive unique selling points through research for HYUNDAI's new EV Charging Stations and improve the EV charging user experience both in physical (architectural) and digital (app) environments.</p></div></div>
+  <dl class="meta">
+   <div><dt>Date</dt><dd>February 2024 ~ July 2024</dd></div>
+   <div><dt>Tools</dt><dd>Figma, Green Room, Microsoft Co-Pilot</dd></div>
+   <div><dt>Team</dt><dd>x1 VP<br>x3 Product Managers<br>x1 UX Design &amp; Researcher <span>(Me)</span><br>x1 Architecture Professor<br>x1 Architectural Design Intern</dd></div>
+  </dl>
+ </div>
+</section>
+<section id="hyundai-process" class="chapter" aria-labelledby="process">
+ <h2 id="process">Process</h2>
+ <div id="approach" class="unit">
+  <ol class="process-path" role="list" aria-label="Research and design process">
+   <li class="process-step">
+    <h4>Off-Site Research</h4>
+    <ul><li>Market Analysis</li><li>Competitor Analysis</li><li>EV Station Case Analysis</li><li>Research Subject Focus</li><li>On-Site Research Planning</li></ul>
+   </li>
+   <li class="process-step">
+    <h4>On-Site Research</h4>
+    <ul><li>Observation</li><li>User Interview &amp; Survey</li><li>Documentation</li><li>Typology Categorization</li></ul>
+   </li>
+   <li class="process-step">
+    <h4>Define Problems &amp; Solutions</h4>
+    <ul><li>Research Insights</li><li>Persona Derivation</li><li>Pain Point &amp; Need Synthesis</li><li>Design Guideline</li><li>Conditions for Solutions</li><li>Draft Prototyping</li></ul>
+   </li>
+   <li class="process-fork">
+    <svg viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
+     <path d="M100 0 0 100 100 200" fill="none" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <ul aria-label="Parallel design tracks">
+     <li class="process-step">
+      <h4>Interface Design</h4>
+      <ul><li>Sketch Design</li><li>Lo-fi &amp; Hi-fi Wireframes</li><li>Iteration</li></ul>
+     </li>
+     <li class="process-step">
+      <h4>Architectural Design</h4>
+      <ul><li>Architectural Plan Sketch</li><li>3D Modeling &amp; Rendering</li></ul>
+     </li>
+    </ul>
+   </li>
+  </ol>
+ </div>
+</section>
+<section id="hyundai-highlights" class="chapter" aria-labelledby="highlights">
+ <h2 id="highlights">Highlights</h2>
+ <div id="fieldwork" class="unit">
+  <h3>EV charging research across California</h3>
+  <div class="field-summary">
+   <p><strong>37</strong> <span>Charging stations<br>documented</span></p>
+   <p><strong>32</strong> <span>EV driver interviews<br>and surveys</span></p>
+   <figure class="plate field-vehicle">
+    <button type="button" class="guide-media" aria-label="Enlarge Kia EV6"><img src="media/2023-kia-ev6-main-1-RlFtiXC4.png" width="952" height="496" alt="Kia EV6" loading="lazy" decoding="async"></button>
+    <figcaption>Field vehicle <strong>Kia EV6</strong></figcaption>
+   </figure>
+  </div>
+  <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Locations of the 37 charging stations in California"><img src="media/1-2-2x-100-1-3tClCHL4.jpg" width="2241" height="1504" alt="Locations of the 37 charging stations in California" loading="lazy" decoding="async"></button></figure>
+ </div>
+ <div id="proposal" class="unit proposal">
+  <div class="reading"><h3>Proposal</h3><p>Modified the UI of Hyundai’s EV Charging App <strong>[E-pit]</strong></p><ul class="results"><li>Integrated proposed EV Stations</li><li>Included Waitlist, Amenity, and Route Planning Information.</li></ul><p>Presented <strong>5 types of EV charging stations</strong> that correspond to EV User pain points and needs.</p><figure class="plate ev-graphic"><button type="button" class="types-zoom" aria-label="Enlarge Five proposed charging station types"><span class="artwork ev-types"><img src="media/todynagram-hmg-ev-flagship-charging-lounge-review-scri-Upv7j7oh.png" width="2342" height="790" alt="Five proposed charging station types" loading="lazy" decoding="async"></span></button></figure></div>
+  <figure class="movie guide-media mobile-demo">
+ <span class="phone-viewport">
+ <video src="media/frame-2-context-video-jQfN3j08.mp4" width="820" height="1690" aria-label="E-Pit mobile app" muted playsinline loop preload="none" controls></video>
+ </span>
+ <button class="transport" type="button" hidden aria-label="Play E-Pit mobile app" data-name="E-Pit mobile app"></button>
+</figure>
+ </div>
+</section>
+<section id="hyundai-problem" class="chapter" aria-labelledby="problem">
+ <h2 id="problem">Problem</h2>
+ <div id="waiting" class="unit charge-comparison">
+  <h3>Charging = Wasting Time</h3>
+  <div class="charge-panel">
+   <span class="artwork ev-waiting"><img src="media/rectangle-2-UDRioJK6.png" width="1582" height="1247" alt="Waiting for a port in the car" loading="lazy" decoding="async"></span>
+   <div class="callout care"><div><h4>Lack of Care</h4><p>[Forced to remain in Vehicle]</p></div></div>
+   <div class="callout status"><div><h4>Lack of Status Feedback</h4><p>[Waiting for Open Charging Port]</p></div></div>
+  </div>
+ </div>
+</section>
+<section id="hyundai-solution" class="chapter" aria-labelledby="solution">
+ <h2 id="solution">Solution</h2>
+ <div id="resting" class="unit charge-comparison">
+  <h3>Charging = Relaxing Time</h3>
+  <p>Compensation through Service &amp; Interface</p>
+  <div class="charge-panel">
+   <span class="artwork ev-resting"><img src="media/rectangle-2-403zhHBb.png" width="2100" height="1412" alt="Activities and facilities around the charging port" loading="lazy" decoding="async"></span>
+   <div class="callout amenities"><div><h4>Service Amenities</h4><p>[Vending Machine, Ice Machine, Drinking Foundation, Free Wi-fi, Window Wiper, Vacuum Cleaner]</p></div></div>
+   <div class="callout space"><div><h4>Service Space</h4><p>[Entertainment, Rest, Eat, Work]</p></div></div>
+   <div class="callout interface"><div><h4>Vehicle Interface</h4><p>[Charging Port &amp; Facilities Usage Status]</p></div></div>
+  </div>
+ </div>
+</section>
+<section id="hyundai-research" class="chapter" aria-labelledby="research">
+ <h2 id="research">Research</h2>
+ <div id="on-site" class="unit">
+  <div class="reading"><h3>Objective</h3><p>Identify a <strong>Unique Selling Point (USP)</strong> that can encompass a North America-specific <strong>charging service experience</strong></p><h4>On-site Research</h4><p>Taking the perspective of EV drivers, we centered on the interactions with the user and their vehicle with the EV station’s services and spatial aspects. The device aspects were documented but were limited in terms of design development.</p></div>
+  <div class="twins">
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge On-site Field Research Plan &amp; Course"><img src="media/hmg-d1-3tX5v3Jl.jpg" width="2242" height="1504" alt="On-site Field Research Plan &amp; Course" loading="lazy" decoding="async"></button><figcaption>On-site Field Research Plan &amp; Course</figcaption></figure>
+ <figure class="plate ev-graphic focus-diagram">
+  <img src="media/research-focus.svg" width="1290" height="1118" alt="Device, space and service surround the user and vehicle" loading="lazy" decoding="async" draggable="false">
+  <figcaption>Research Focus</figcaption>
+ </figure>
+</div>
+ </div>
+ <div id="field-photos" class="unit">
+  <div class="reading"><h3>Some photos from our field-research trip!</h3></div>
+  <div class="photo-grid">
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Charging station field photo 1"><img src="media/1-zZsKVhYR.png" width="1930" height="1440" alt="Charging station field photo 1" loading="lazy" decoding="async"></button></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Charging station field photo 2"><img src="media/2-5DLaq3rt.png" width="1936" height="1440" alt="Charging station field photo 2" loading="lazy" decoding="async"></button></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Charging station field photo 3"><img src="media/3-IJt0vw5W.png" width="1132" height="850" alt="Charging station field photo 3" loading="lazy" decoding="async"></button></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Charging station field photo 4"><img src="media/4-y4EgkRWq.png" width="1129" height="844" alt="Charging station field photo 4" loading="lazy" decoding="async"></button></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Charging station field photo 5"><img src="media/5-XHaln3XP.png" width="1129" height="844" alt="Charging station field photo 5" loading="lazy" decoding="async"></button></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Charging station field photo 6"><img src="media/6-vaQz1VMl.jpg" width="5712" height="4284" alt="Charging station field photo 6" loading="lazy" decoding="async"></button></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Charging station field photo 7"><img src="media/7-vApgn4fV.png" width="1130" height="847" alt="Charging station field photo 7" loading="lazy" decoding="async"></button></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Charging station field photo 8"><img src="media/8-TcnUYpE2.png" width="1125" height="841" alt="Charging station field photo 8" loading="lazy" decoding="async"></button></figure>
+</div>
+ </div>
+ <div id="categories" class="unit">
+  <p>The 37 Charging Stations our team visited could be divided into 4 categories. Each had different characteristics in terms of both service and spatial aspects.</p>
+  <div class="findings">
+ <div class="station">
+ <h4>Inside Building with Service Space</h4>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Inside Building with Service Space"><img src="media/research-pt-2-UbdqZNSo.png" width="2564" height="1228" alt="Inside Building with Service Space" loading="lazy" decoding="async"></button></figure>
+ <ul class="results"><li><strong>Extra EV charging cost</strong> due to Additional Parking Fee</li><li><strong>Need for identifiable and visible signage</strong> that allows easier navigation of charging areas</li></ul>
+</div>
+ <div class="station">
+ <h4>Inside Building without Service Space</h4>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Inside Building without Service Space"><img src="media/research-pt-2-eU1czQ6E.png" width="2564" height="1228" alt="Inside Building without Service Space" loading="lazy" decoding="async"></button></figure>
+ <ul class="results"><li>Features automated garage doors for <strong>security</strong>, especially in residential buildings</li><li>Adequate for <strong>concierge services</strong> for easier usage</li></ul>
+</div>
+ <div class="station">
+ <h4>Outside Building with Service Space</h4>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Outside Building with Service Space"><img src="media/research-pt-2-BUMdIdQ7.png" width="2564" height="1228" alt="Outside Building with Service Space" loading="lazy" decoding="async"></button></figure>
+ <ul class="results"><li><strong>Exclusive membership app</strong> for service space access</li><li><strong>Sloped floor and paving</strong> for waterway to prevent malfunctions of the EV facilities</li></ul>
+</div>
+ <div class="station">
+ <h4>Outside Building without Service Space</h4>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Outside Building without Service Space"><img src="media/research-pt-2-XIXgbyi3.png" width="2564" height="1228" alt="Outside Building without Service Space" loading="lazy" decoding="async"></button></figure>
+ <ul class="results"><li><strong>Lacks amenities</strong> (Vending Machine, Restroom, Lounge, Bin)</li><li>Potential for <strong>community space</strong></li><li>Necessity of <strong>solar canopy</strong> in hot regions for <strong>shelter</strong></li></ul>
+</div>
+</div>
+ </div>
+ <div id="insights" class="unit">
+  <div class="reading"><h3>Research Key Insights</h3><p>One of the major insights that was gained was the importance of Solar Canopies for shelter and the services provided for the EV stations users. This was most evident in the Kettleman City EV station.</p></div>
+  <div class="twins">
+ <div class="station">
+ <h4>Kettleman City Tesla Supercharger</h4>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Kettleman City Tesla Supercharger"><img src="media/research-key-insights-ovPr3G9D.jpg" width="1344" height="1008" alt="Kettleman City Tesla Supercharger" loading="lazy" decoding="async"></button>
+  <figcaption><strong>Without</strong> Solar Canopies / Service Spaces<br><span>Ports in Use: <strong>1</strong> / 55</span></figcaption>
+ </figure>
+</div>
+ <div class="station">
+ <h4>Kettleman City Tesla Lounge Station</h4>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Kettleman City Tesla Lounge Station"><img src="media/research-key-insights-p9fKPZD3.jpg" width="1346" height="1008" alt="Kettleman City Tesla Lounge Station" loading="lazy" decoding="async"></button>
+  <figcaption><strong>With</strong> Solar Canopies / Service Spaces<br><span>Ports in Use: <strong>15</strong> / 55</span></figcaption>
+ </figure>
+</div>
+</div>
+ </div>
+ <div id="personas" class="unit">
+  <div class="reading"><h3>Lifestyles and Pain Points of 3 Persona Types</h3><p>Putting ourselves in the perspective of EV drivers, we centered on the interactions with the user and their vehicle with the EV station’s services and spatial aspects. We deprioritized the device insights due to technical limitations.</p></div>
+  <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Lifestyles and Pain Points of 3 Persona Types"><span class="artwork ev-personas"><img src="media/personas.svg" width="1800" height="1650" alt="Lifestyles and Pain Points of 3 Persona Types" loading="lazy" decoding="async"></span></button></figure>
+ </div>
+ <div id="journey" class="unit">
+  <div class="reading"><h3>User Flow</h3><p>The overall user flow with EV charging can be divided into <strong>2 parts</strong>. The <strong>first part</strong> is mainly affected by <strong>the App Interface</strong> which requires necessary information to locate stations. The <strong>next part</strong> is mainly affected by <strong>the EV station's spatial aspects</strong>, which the EV users will experience once they arrive.</p></div>
+  <div class="flow-layout">
+   <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge User Flow"><span class="artwork ev-journey"><img src="media/user-flow.svg" width="1200" height="1284" alt="User Flow" loading="lazy" decoding="async"></span></button></figure>
+   <div class="flow-notes">
+    <div><h4>Interface Design</h4><p>This User Experience Segment is connected with the lack of information regarding the charging station’s status and efficient travel planning</p></div>
+    <div><h4>Spatial Design</h4><p>This User Experience Segment is connected with the lack of service spaces &amp; spatial organization</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="hyundai-interface" class="chapter" aria-labelledby="interface">
+ <h2 id="interface">Interface Design</h2>
+ <div id="service" class="unit">
+  <div class="reading"><h3>Service Problem</h3><p>The current [E-pit] app does not provide information of how many vehicles are waiting for certain charging ports, causing long lines to form at stations with insufficient ports. Moreover, users couldn't track the status of amenity usage at the station they are headed. These problems could be solved through interface modifications.</p><ul class="results"><li><strong>Unable to track Vehicles Waiting</strong> for Open Charging Slots</li><li>Difficulty in <strong>Planning Charging Station Usage</strong> during Long Trips</li><li>Unable to <strong>track Amenities or Program Usage Status</strong> at Charging Stations</li></ul></div>
+ </div>
+ <div id="guidelines" class="unit">
+  <div class="reading"><h3>Visual Design Guidelines</h3></div>
+  <div class="twins">
+ <div class="station">
+ <h4>Color</h4>
+ <p>I followed the color scheme of the original E-pit Brand of HYUNDAI Motor Group for visual consistency.</p>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Color"><img src="media/visual-design-guidelines-yleUCM9L.png" width="1284" height="908" alt="Color" loading="lazy" decoding="async"></button></figure>
+</div>
+ <div class="station">
+ <h4>Typography</h4>
+ <p>I followed the font of the original E-pit app interface of HYUNDAI Motor Group for visual consistency.</p>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Typography"><img src="media/visual-design-guidelines-lJJpdY7T.png" width="1226" height="912" alt="Typography" loading="lazy" decoding="async"></button></figure>
+</div>
+</div>
+ </div>
+ <div id="planning" class="unit feature">
+  <div class="reading"><h3><span>Interface Design Outcome</span> Journey Planning &amp; EV Station Recommendation</h3><p>Users can receive recommendations of EV Stations that best match their journey as well as view the whole duration.</p></div>
+  <div class="phones">
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Home (Recreated from Existing UI)"><img src="media/section-1-j2QGXAMI.png" width="820" height="1692" alt="Home (Recreated from Existing UI)" loading="lazy" decoding="async"></button><figcaption>Home (Recreated from Existing UI)</figcaption></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Map - Journey Planning"><img src="media/section-1-XUcUDwQu.png" width="820" height="1692" alt="Map - Journey Planning" loading="lazy" decoding="async"></button><figcaption>Map - Journey Planning</figcaption></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Map - EV Station Specification"><img src="media/section-1-zB9CzA63.png" width="820" height="1692" alt="Map - EV Station Specification" loading="lazy" decoding="async"></button><figcaption>Map - EV Station Specification</figcaption></figure>
+</div>
+ </div>
+ <div id="waitlist" class="unit feature">
+  <div class="reading"><h3>EV Station Waitlist Information</h3><p>Users can view how many cars are waiting for each type of Charging Mode and wait in line or locate other stations.</p></div>
+  <div class="phones">
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge View Waitlist"><img src="media/section-2-6E1Fs9je.png" width="820" height="1692" alt="View Waitlist" loading="lazy" decoding="async"></button><figcaption>View Waitlist</figcaption></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Join Waitlist for Charging Port Use"><img src="media/section-2-uxyVxFe0.png" width="820" height="1692" alt="Join Waitlist for Charging Port Use" loading="lazy" decoding="async"></button><figcaption>Join Waitlist for Charging Port Use</figcaption></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Set as Destination"><img src="media/section-2-SLA1IYKY.png" width="820" height="1692" alt="Set as Destination" loading="lazy" decoding="async"></button><figcaption>Set as Destination</figcaption></figure>
+</div>
+ </div>
+ <div id="amenities" class="unit feature">
+  <div class="reading"><h3>EV Station Amenity Service Options &amp; Waitlist Information</h3><p>Users can view what amenities &amp; services the chosen EV Station provides and the amount of teams waiting to use them.</p></div>
+  <div class="phones">
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Select EV Station"><img src="media/section-2-6E1Fs9je.png" width="820" height="1692" alt="Select EV Station" loading="lazy" decoding="async"></button><figcaption>Select EV Station</figcaption></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Browse Meeting Room &amp; Waitlist"><img src="media/section-3-f3BtWkiO.png" width="820" height="1692" alt="Browse Meeting Room &amp; Waitlist" loading="lazy" decoding="async"></button><figcaption>Browse Meeting Room &amp; Waitlist</figcaption></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Browse Picnic Room &amp; Waitlist"><img src="media/section-3-fidTMMsH.png" width="820" height="1692" alt="Browse Picnic Room &amp; Waitlist" loading="lazy" decoding="async"></button><figcaption>Browse Picnic Room &amp; Waitlist</figcaption></figure>
+</div>
+ </div>
+</section>
+<section id="hyundai-spatial" class="chapter" aria-labelledby="spatial">
+ <h2 id="spatial">Spatial Design</h2>
+ <div id="space" class="unit">
+  <div class="reading"><h3>Spatial Problems</h3><p>The most evident problems in terms of space was the lack of shelter, lack of circulation organization, and the lack of service amenities. These problems could be applied in terms of architectural design, by providing canopies that protect users, designating waiting lanes and spaces, separating vehicle &amp; pedestrian lanes, and providing necessary service facilities.</p></div>
+  <div class="twins">
+ <div class="issues">
+ <h4>Spatial Problems</h4>
+ <ul class="results"><li>Lack of Shelter for Weather Conditions</li><li>Lack of Vehicle &amp; Pedestrian Circulation Organization</li><li>Lack of Service Amenities &amp; Programs at Charging Stations</li></ul>
+</div>
+ <div class="issues">
+ <h4>Spatial Solutions</h4>
+ <ul class="results"><li>Canopy for Shade</li><li>Waiting Lanes + Circular Vehicle Circulation</li><li>Provide Service &amp; Amenity Facilities</li></ul>
+</div>
+</div>
+ </div>
+ <div id="station-plan" class="unit feature">
+  <div class="reading"><h3><span>Spatial Design Outcome</span> EV Station Plan Design</h3><p>Our main EV Station Proposal out of the 5 proposed concepts features organized and divided circulation management for EVs, Personal Mobilities, and Pedestrians within the circular plan design.</p><p>The Station also includes multiple amenities and queuing areas for idle EVs waiting for their turn at charging ports.</p></div>
+  <div class="twins">
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Circulation and facilities plan"><span class="artwork ev-plan"><img data-paper="plan" src="media/research-key-insights-wZHxXOtV.png" width="1636" height="1164" alt="Circulation and facilities plan" loading="lazy" decoding="async"></span></button></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Aerial view of the proposed EV station"><img src="media/research-key-insights-m9GR9DEV.jpg" width="1006" height="946" alt="Aerial view of the proposed EV station" loading="lazy" decoding="async"></button></figure>
+</div>
+ </div>
+ <div id="renderings" class="unit">
+  <div class="reading"><h3>EV Station Spatial Design</h3><p>Concept render images for the main proposal of HYUNDAI’s EV Stations for North America. They correspond to the pain points and needs of EV users and their charging experience.</p></div>
+  <div class="station-gallery" role="group" aria-label="Station renderings">
+   <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Aerial view of the entrance and circulation lanes"><span class="artwork station-view"><img src="media/img-1-p7bL37f6.jpg" width="854" height="570" alt="Aerial view of the entrance and circulation lanes" loading="lazy" decoding="async"></span></button></figure>
+   <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Overview of the circular station and canopy"><span class="artwork station-view"><img src="media/img-2-l7AY8lkY.jpg" width="854" height="572" alt="Overview of the circular station and canopy" loading="lazy" decoding="async"></span></button></figure>
+   <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Entrance to the covered charging bays"><span class="artwork station-view"><img src="media/img-3-nzVxLmLP.jpg" width="852" height="572" alt="Entrance to the covered charging bays" loading="lazy" decoding="async"></span></button></figure>
+   <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Charging lane and central media wall"><span class="artwork station-view"><img src="media/img-4-WnXSrWl7.jpg" width="854" height="572" alt="Charging lane and central media wall" loading="lazy" decoding="async"></span></button></figure>
+   <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge EV charging beneath the curved canopy"><span class="artwork station-view"><img src="media/img-5-4Ci9Fi3Y.jpg" width="854" height="572" alt="EV charging beneath the curved canopy" loading="lazy" decoding="async"></span></button></figure>
+   <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Pedestrian path alongside the service building"><span class="artwork station-view"><img src="media/img-6-Vc7Gg4Td.jpg" width="854" height="570" alt="Pedestrian path alongside the service building" loading="lazy" decoding="async"></span></button></figure>
+   <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Charging kiosk and sheltered walkway"><span class="artwork station-view"><img src="media/img-7-pkYrMHJj.jpg" width="852" height="570" alt="Charging kiosk and sheltered walkway" loading="lazy" decoding="async"></span></button></figure>
+   <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Interior of the station lounge"><span class="artwork station-view"><img src="media/img-8-sd7e6z0z.jpg" width="854" height="570" alt="Interior of the station lounge" loading="lazy" decoding="async"></span></button></figure>
+  </div>
+ </div>
+</section>
+<section id="hyundai-takeaways" class="chapter" aria-labelledby="takeaways">
+ <h2 id="takeaways">Takeaways</h2>
+ <div id="reflection" class="unit">
+  <div class="reading">
+ <ul class="results"><li><strong>User Experience Research is the basis of all design.</strong> As I look back at the 5 years of architectural undergraduate studies, I realize that everything I designed has been directly or indirectly connected to the inhabitants, a.k.a Users.</li><li>Conducting in-depth on-site research across California has taught me <strong>the significance of analyzing user feedback and how it can impact business projects on a large scale.</strong></li><li><strong>Solutions to User Constraints can come in various forms.</strong> Architecture, Interfaces, Physical Products, Digital Products etc. It is not the medium that matters. It is how effective the solution is to the initial problem defined.</li><li><strong>Mobility user experience is not limited to within the vehicle.</strong> The user experience begins from before entering the vehicle, while within the vehicle, and after leaving the vehicle.</li></ul>
+</div>
+ </div>
+</section>
+</main>
+<footer><small>Copyright©2026. All right reserved Sun-Q Kim</small><a href="#hyundai-intro">Back To Top ↑</a></footer>
+<dialog aria-label="Enlarged image">
+ <button type="button" aria-label="Close image"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+ <span class="artwork"><img alt=""></span>
+</dialog>
+<span id="project-ready" hidden></span>
+</body>
+</html>

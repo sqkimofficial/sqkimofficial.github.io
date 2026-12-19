@@ -1,0 +1,29 @@
+@media (prefers-reduced-motion:no-preference){
+  @view-transition { navigation:auto }
+}
+#project-flight,#home-wipe,html.home-arrival::after{
+  position:fixed;inset:0;z-index:1000;pointer-events:none;overflow:hidden;
+}
+#project-flight{view-transition-name:project-flight}
+html.home-arrival::after{
+  content:"";background:#fafafa;opacity:var(--paper-opacity,1);
+}
+#project-flight>canvas,#home-wipe>canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+#project-flight>canvas[hidden]{display:none}
+html.project-moving::view-transition{background:#fafafa;pointer-events:none}
+html.project-moving::view-transition-group(project-flight){z-index:2;animation:none}
+html.project-moving::view-transition-new(project-flight){animation:none;mix-blend-mode:normal}
+html.project-moving::view-transition-group(root){animation:none}
+html.project-moving::view-transition-old(root),
+html.project-moving::view-transition-new(root){
+  mix-blend-mode:normal;animation:hold-project var(--flight-duration,690ms) linear both;
+}
+html.project-moving::view-transition-old(root){opacity:var(--outgoing,1)}
+html.project-moving::view-transition-new(root){opacity:var(--incoming,0)}
+html.zoom-in::view-transition-old(root),html.zoom-out::view-transition-new(root){transform:scale(var(--work-scale,1))}
+html.zoom-in::view-transition-new(root),html.zoom-out::view-transition-old(root){transform:translateY(var(--project-offset,0))}
+html.project-moving::view-transition-old(project-cover){opacity:var(--cover,1);animation:none}
+html.project-moving::view-transition-group(project-cover){z-index:1;animation:none}
+@keyframes hold-project{from{filter:none}to{filter:none}}
+/* Ordinary navigation fallback where cross-document snapshots are unavailable. */
+html.project-arrival body{opacity:var(--incoming,0)}

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure Foundry Local — Sun-Q Kim</title>
+<link rel="stylesheet" href="../../navigation.css?v=9">
+<link rel="stylesheet" href="../case.css?v=32">
+<link rel="stylesheet" href="../studies.css?v=8">
+<link rel="stylesheet" href="foundry.css?v=1">
+<script type="module" src="../../contact.js?v=4"></script>
+<script src="../case.js?v=18" defer></script>
+<script src="../steps.js?v=1" defer></script>
+<link rel="stylesheet" href="../../dither-zoom.css?v=1">
+<link rel="stylesheet" href="../../project-navigation.css?v=3">
+<link rel="expect" href="#project-ready" blocking="render">
+<script src="../../dither-zoom.js?v=1"></script>
+<script src="../../project-navigation.js?v=6" data-project="microsoft"></script>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/png" sizes="16x16" href="/sqk-dark-16.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/sqk-dark-32.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="48x48" href="/sqk-dark-48.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="64x64" href="/sqk-dark-64.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="16x16" href="/sqk-light-16.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/sqk-light-32.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="/sqk-light-48.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="64x64" href="/sqk-light-64.png" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://www.sqkim.design/projects/microsoft/">
+<meta name="description" content="Product design and user research for Microsoft Azure Foundry Local.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Azure Foundry Local — Sun-Q Kim">
+<meta property="og:description" content="Product design and user research for Microsoft Azure Foundry Local.">
+<meta property="og:url" content="https://www.sqkim.design/projects/microsoft/">
+<meta property="og:image" content="https://www.sqkim.design/assets/microsoft.png">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="/analytics.js"></script>
+</head>
+<body>
+<header class="nav-study" data-surface="glass">
+ <a class="sqk-home" href="/" aria-label="Sun-Q Kim, home">
+  <svg viewBox="0 0 512 512" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="25" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M256 47H66.5V143.5H256.5V428.5H66.5V238H256.5M162.5 392V464.5M445.5 238L256.5 333L445 428"/>
+  </svg>
+ </a>
+
+ <nav aria-label="Portfolio" class="top-bar">
+  <a href="/#work">Work</a>
+  <a href="/#about">About</a>
+  <sq-contact><a class="email" href="mailto:sqkim@berkeley.edu">Contact ↗</a></sq-contact>
+ </nav>
+</header>
+<nav class="chapters" aria-label="Case study chapters">
+ <button type="button" class="chapter-menu" aria-expanded="false" aria-controls="chapter-rail">Chapters <span aria-hidden="true">+</span></button>
+ <div id="chapter-rail">
+  <div class="segment"><a href="#microsoft-intro"><span>Intro</span></a>
+  </div>
+  <div class="segment"><a href="#microsoft-context"><span>Context</span></a>
+  </div>
+  <div class="segment"><a href="#microsoft-process"><span>Process</span></a>
+   <button class="ruler-toggle" type="button" aria-expanded="false" aria-controls="process-ruler" aria-label="Process subsections"></button>
+   <div id="process-ruler" class="ruler" role="group" aria-label="Process subsections">
+    <a href="#research-program"><span>Planning</span></a>
+    <a href="#interviews"><span>Interviews</span></a>
+   </div>
+  </div>
+  <div class="segment"><a href="#microsoft-insights"><span>Insights</span></a>
+   <button class="ruler-toggle" type="button" aria-expanded="false" aria-controls="insights-ruler" aria-label="Insights subsections"></button>
+   <div id="insights-ruler" class="ruler" role="group" aria-label="Insights subsections">
+    <a href="#alignment"><span>Alignment</span></a>
+    <a href="#obstacles"><span>Obstacles</span></a>
+    <a href="#recommendations"><span>Recommendations</span></a>
+   </div>
+  </div>
+  <div class="segment"><a href="#microsoft-outcome"><span>Outcome</span></a>
+   <button class="ruler-toggle" type="button" aria-expanded="false" aria-controls="outcome-ruler" aria-label="Outcome subsections"></button>
+   <div id="outcome-ruler" class="ruler" role="group" aria-label="Outcome subsections">
+    <a href="#feedback"><span>Feedback</span></a>
+    <a href="#team"><span>Team</span></a>
+   </div>
+  </div>
+ </div>
+</nav>
+<main>
+<section id="microsoft-intro" class="case-intro" aria-labelledby="title">
+ <figure class="guide-media"><img src="media/project-summary-W1KQGcJ2.jpg" width="2751" height="1505" alt="Foundry Local website with a terminal running a local model" fetchpriority="high"></figure>
+ <div class="project-title" id="project-info">
+  <h1 id="title">Azure Foundry Local</h1>
+  <ul class="tags"><li>#Local AI</li><li>#Dev Tools</li><li>#CLI</li><li>#B2B</li><li>#Internship</li></ul>
+ </div>
+ <div class="project-info">
+  <div class="summary"><div><p>Azure Foundry Local is an on-device AI inference solution offering performance, privacy, customization, and cost advantages for AI model deployment. It is scalable across 1.4 billion global users.</p><p>As the only UX Design &amp; Research intern, I led a user landscape &amp; experience research program to validate the user needs and the current roadmap.</p></div><a class="visit" href="https://www.foundrylocal.ai" target="_blank" rel="noopener">Visit Platform <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a></div>
+  <dl class="meta">
+   <div><dt>Date</dt><dd>May 2025 - August 2025</dd></div>
+   <div><dt>Tools</dt><dd>Figma, Green Room, Microsoft Co-Pilot</dd></div>
+   <div><dt>Team</dt><dd>x1 VP<br>x5 Program Managers<br>x10 Software Engineers<br>x1 Technical Program Manager<br>x1 Product Marketing Manager<br>x1 UX Design &amp; Research Intern <span>(Me)</span></dd></div>
+  </dl>
+ </div>
+</section>
+<section id="microsoft-context" class="chapter" aria-labelledby="context">
+ <h2 id="context">Context</h2>
+ <div id="foundry-local" class="unit">
+  <div class="demo">
+ <div class="reading"><h3>What is Foundry Local?</h3><p>Foundry Local is an end-to-end local AI solution for shipping applications that run entirely on the user's device. It provides a lightweight package including an easy-to-use SDK, automatic hardware acceleration, and optimized models. Users can deploy it on their local CLI.</p></div>
+ <figure class="movie guide-media foundry">
+ <video src="media/foundry-video.mp4" width="1806" height="966" aria-label="Foundry Local demo" muted playsinline loop preload="none" controls poster="media/foundry-poster.webp"></video>
+ <button class="transport" type="button" hidden aria-label="Play Foundry Local demo" data-name="Foundry Local demo"></button>
+</figure>
+</div>
+  <div class="benefits">
+ <div><h4><svg viewBox="0 0 24 24" aria-hidden="true">
+    <path transform="translate(4.5 1.5)" d="M 10.5 0 L 9 7.5 L 15 9.75 L 4.5 21 L 6 13.5 L 0 11.25 Z"/>
+   </svg><span>No Latency</span></h4><p>AI runs in real time without cloud latency</p></div>
+ <div><h4><svg viewBox="0 0 24 24" aria-hidden="true">
+    <path transform="translate(1.5 4.5)" d="M 0 3.375 C 0 1.511 3.358 0 7.5 0 C 11.642 0 15 1.511 15 3.375 C 15 5.239 11.642 6.75 7.5 6.75 C 3.358 6.75 0 5.239 0 3.375 Z"/>
+    <path transform="translate(1.5 7.875)" d="M 0 0 L 0 3.75 C 0 5.614 3.358 7.125 7.5 7.125 C 11.642 7.125 15 5.614 15 3.75 L 15 0"/>
+    <path transform="translate(6 10.969)" d="M 0 0 L 0 3.75"/>
+    <path transform="translate(10.175 9.067)" d="M 6.325 0 C 9.749 0.313 12.325 1.674 12.325 3.308 C 12.325 5.171 8.967 6.683 4.825 6.683 C 2.988 6.683 1.304 6.385 0 5.891"/>
+    <path transform="translate(7.5 12.375)" d="M 0 2.558 L 0 3.75 C 0 5.614 3.358 7.125 7.5 7.125 C 11.642 7.125 15 5.614 15 3.75 L 15 0"/>
+    <path transform="translate(18 15.469)" d="M 0 0 L 0 3.75"/>
+    <path transform="translate(12 10.969)" d="M 0 0 L 0 8.25"/>
+   </svg><span>Save Cost</span></h4><p>No expensive GPU or Cloud token costs</p></div>
+ <div><h4><svg viewBox="0 0 24 24" aria-hidden="true">
+    <path transform="translate(3.75 8.25)" d="M 0.75 12 C 0.336 12 0 11.664 0 11.25 L 0 0.75 C 0 0.336 0.336 0 0.75 0 L 15.75 0 C 16.164 0 16.5 0.336 16.5 0.75 L 16.5 11.25 C 16.5 11.664 16.164 12 15.75 12 Z"/>
+    <path transform="translate(10.875 13.125)" d="M 0 1.125 C 0 0.504 0.504 0 1.125 0 C 1.746 0 2.25 0.504 2.25 1.125 C 2.25 1.746 1.746 2.25 1.125 2.25 C 0.504 2.25 0 1.746 0 1.125 Z" fill="currentColor" stroke="none"/>
+    <path transform="translate(8.25 1.5)" d="M 0 6.75 L 0 3.75 C 0 1.679 1.679 0 3.75 0 C 5.821 0 7.5 1.679 7.5 3.75 L 7.5 6.75"/>
+   </svg><span>Full Privacy</span></h4><p>All data stays on your personal device</p></div>
+ <div><h4><svg viewBox="0 0 24 24" aria-hidden="true">
+    <path transform="translate(4.5 3.75)" d="M 0 0 L 15 16.5"/>
+    <path transform="translate(8.824 3.75)" d="M 8.873 10.058 L 13.507 4.471 C 13.635 4.317 13.695 4.118 13.671 3.919 C 13.648 3.721 13.545 3.54 13.385 3.42 C 10.448 1.193 6.862 -0.008 3.176 0 C 2.111 0 1.047 0.099 0 0.296"/>
+    <path transform="translate(1.5 4.988)" d="M 4.125 0 C 2.757 0.555 1.468 1.289 0.291 2.182 C 0.131 2.302 0.028 2.482 0.005 2.681 C -0.018 2.88 0.041 3.079 0.169 3.233 L 9.924 14.992 C 10.066 15.163 10.278 15.262 10.5 15.262 C 10.723 15.262 10.935 15.163 11.077 14.992 L 14.265 11.148"/>
+   </svg><span>Offline Access</span></h4><p>Access anytime anywhere without internet connection</p></div>
+</div>
+ </div>
+</section>
+<section id="microsoft-process" class="chapter" aria-labelledby="process">
+ <h2 id="process">Process</h2>
+ <div id="research-program" class="unit">
+  <div class="reading"><h3>Research Program Planning</h3></div>
+  <div class="review">
+ <div><h4>Objective</h4><ul class="results"><li>Understand the user needs, pain points, and overall experience with developing &amp; deploying AI models locally</li><li>Obtain feedback on product direction of Azure Foundry Local</li><li>Competitive analysis across competitor products</li></ul></div>
+ <div><h4>Method</h4><ul class="results"><li>1:1 Interviews : 12 Microsoft Azure customers &amp; developers</li><li>Usability Tests &amp; Cognitive Walkthrough : [Foundry Local Build 0.4.91 Release]</li></ul></div>
+ <div><h4>Main Research Areas</h4><ul class="results"><li>Needs &amp; Uses for Foundry Local</li><li>Local Agent Development</li><li>Model Catalogue</li><li>Fine Tuning &amp; Distillation</li><li>Cost Expectations for Local Deployment</li></ul></div>
+</div>
+ </div>
+ <div id="interviews" class="unit demo">
+  <div class="reading"><h3>Interviews &amp; Usability Tests</h3><p>Interviewees include AI developers, CEOs, Mobile AI app developers and PhD researchers.</p><p>Each 1hour interview includes a user cognitive walkthrough of the most recent public build of Foundry Local, to observe potential obstacles throughout the experience.</p></div>
+  <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Interviews &amp; Usability Tests with Microsoft customers"><span class="artwork interview-windows"><img src="media/other-iteration-hz22PWzW.png" width="1787" height="1175" alt="Interviews &amp; Usability Tests with Microsoft customers" loading="lazy" decoding="async"></span></button><figcaption>Interviews &amp; Usability Tests with Microsoft customers</figcaption></figure>
+ </div>
+</section>
+<section id="microsoft-insights" class="chapter" aria-labelledby="insights">
+ <h2 id="insights">Insights</h2>
+ <div id="alignment" class="unit">
+  <div class="reading"><h3>Where we were aligned with the users</h3></div>
+  <div class="findings">
+ <div><h4>Developers appreciate the <strong>Microsoft Ecosystem Integration</strong></h4><ul class="results"><li>Seamless flow with VS Code AI Toolkit, AI Dev Gallery, and other Microsoft tools</li><li>Simplifies managing models and experimentation</li><li>Can replace Ollama leveraging Microsoft’s support and integration</li></ul></div>
+ <div><h4>Developers prefer <strong>Android</strong> development over iOS</h4><ul class="results"><li>For flexibility, compatibility, and fits team internal skillsets / client device ecosystem</li><li>iOS has platform restrictions and loading issues</li></ul></div>
+ <div><h4>Users expect <strong>Hugging Face Compatibility</strong> with Foundry Local</h4><ul class="results"><li>Many developers use open-source Hugging Face models for experimentation &amp; development</li><li>Need an efficient way to manage fine-tuned models between the local environment and Hugging Face.</li></ul></div>
+ <div><h4>Developers expect <strong>Agents</strong> to be the key feature for Foundry Local</h4><ul class="results"><li>No other platform supports Agents</li><li>Solutions are needed for significant amount of Agent use cases in local environments</li></ul></div>
+ <div><h4>Excellent solution for <strong>on-premises deployments</strong> for industries with strict data privacy and compliance requirements</h4><ul class="results"><li>Healthcare, Law enforcement, Defense, Finance industries, Labs</li></ul></div>
+ <div><h4>Users see Foundry Local as a <strong>credible, flexible, enterprise-ready</strong> alternative to other products</h4></div>
+</div>
+ </div>
+ <div id="obstacles" class="unit demo">
+  <div class="reading"><h3>Where we were losing users</h3><p>The obstacles that users face while using Foundry Local could be broken down into 3 levels.</p><ul class="results">
+   <li><strong>Entry Level:</strong><br>the phase before users actively use Foundry Local, as they set up their environment and learn about the pre-requisites</li>
+   <li><strong>Development Level:</strong><br>the phase where users actively use Foundry Local</li>
+   <li><strong>Production Level:</strong><br>the phase where users finish development and prepare for product shipping</li>
+  </ul></div>
+  <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Obstacles during setup, development and production"><img src="media/insights-INJAMx2P.png" width="1910" height="923" alt="Obstacles during setup, development and production" loading="lazy" decoding="async"></button></figure>
+ </div>
+ <div id="recommendations" class="unit">
+  <div class="reading"><h3>Product Recommendations</h3><p>Based on the insights gathered, I presented a slide deck of 30+ product recommendations &amp; 5+ CLI Design Mockups.</p></div>
+  <div class="twins counts">
+ <div><strong>30+</strong>Product Recommendations</div>
+ <div><strong>5+</strong>CLI Design Mockups</div>
+</div>
+  <div class="closing">
+ <p>To learn more about the full details, feel free to contact me!</p>
+ <a class="visit" href="mailto:qsmuseofficial@gmail.com">Email me <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a>
+</div>
+ </div>
+</section>
+<section id="microsoft-outcome" class="chapter" aria-labelledby="outcome">
+ <h2 id="outcome">Feedback &amp; Outcome</h2>
+ <div id="feedback" class="unit">
+  <div class="reading"><h3>Feedback</h3><p>After presenting my research findings, recommendations, and design proposals to 2 VP executives &amp; teams, I gained positive reviews and feedback from my manager and stakeholders whom I have worked with over the internship.</p></div>
+  <div class="feedback-notes">
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Foundry Local research readout"><img src="media/feedback-fNFJJ212.png" width="2301" height="1180" alt="Foundry Local research readout" loading="lazy" decoding="async"></button></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Manager comments on the research program"><img src="media/feedback-GMe2CoNh.png" width="3134" height="1040" alt="Manager comments on the research program" loading="lazy" decoding="async"></button></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Stakeholder feedback 1"><img src="media/feedback-teLiD5tT.png" width="2549" height="686" alt="Stakeholder feedback 1" loading="lazy" decoding="async"></button></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Stakeholder feedback 2"><img src="media/feedback-tdK2YVMc.png" width="2547" height="735" alt="Stakeholder feedback 2" loading="lazy" decoding="async"></button></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Stakeholder feedback 3"><img src="media/feedback-FZh5tojJ.png" width="2549" height="532" alt="Stakeholder feedback 3" loading="lazy" decoding="async"></button></figure>
+</div>
+ </div>
+ <div id="team" class="unit">
+  <div class="reading"><h3>Outcome</h3><p>The Computational Design Team of AI Platforms lead by John Maeda was the best team I have ever had the honor of working with. They were incredibly welcoming, humorous, and supportive throughout the internship allowing me to learn not just professional skills as a researcher &amp; designer, but to be a team player in a cross-functional setting.</p></div>
+  <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge Microsoft AI Platforms team photos"><img src="media/team-2048.jpg" data-original="media/outcome-Z0UCw5If.jpg" width="14328" height="6428" alt="Microsoft AI Platforms team photos" loading="lazy" decoding="async"></button></figure>
+ </div>
+</section>
+</main>
+<footer><small>Copyright©2026. All right reserved Sun-Q Kim</small><a href="#microsoft-intro">Back To Top ↑</a></footer>
+<dialog aria-label="Enlarged image">
+ <button type="button" aria-label="Close image"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+ <span class="artwork"><img alt=""></span>
+</dialog>
+<span id="project-ready" hidden></span>
+</body>
+</html>

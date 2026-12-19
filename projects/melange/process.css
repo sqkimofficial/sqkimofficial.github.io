@@ -1,0 +1,71 @@
+/* Each numbered step owns its iterations. Leave the chapter spacing between steps. */
+.process-step > h3{font-size:28px;margin-bottom:6px}
+.process-step > .step-subtitle{
+ font-size:18px;line-height:24px;letter-spacing:-.02em;color:#656565
+}
+.process-step > .unit{margin-top:64px}
+.process-step > .unit + .unit{margin-top:96px}
+.process-step > .unit > :is(.demo,.twins):first-child{margin-top:0}
+.process-step h4, #design-question h4{
+ display:flex;align-items:center;gap:10px;
+ font-size:16px;line-height:24px;letter-spacing:-.015em;color:#333
+}
+.process-step h4::after, #design-question h4::after{
+ content:"";flex:0 1 48px;height:1px;background:var(--portfolio-red)
+}
+.process-step .review h5{
+ font-size:16px;line-height:1.4;font-weight:500;letter-spacing:-.02em;margin-bottom:12px
+}
+@media(min-width:810px){
+ .select-layout{grid-template-columns:minmax(0,1fr) 65%}
+ .select-layout .library{gap:5%}
+ .select-layout figcaption{font-size:13px;text-wrap:balance}
+}
+/* Keep the question equally spaced between the findings and Chat Interface. */
+#design-question, #workshop + #model-agent{margin-top:224px}
+#design-question{scroll-margin-top:var(--anchor)}
+#design-question .question-line{margin-top:0;text-wrap:balance}
+@media(max-width:809px){
+ #design-question, #workshop + #model-agent{margin-top:160px}
+}
+
+/* Keep the full sequence in reading order on touch screens and without JS. */
+.sequence{display:grid;gap:32px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.sequence .plate{scroll-margin-top:var(--anchor)}
+@media(min-width:810px) and (hover:hover){
+ .sequence:has(.sequence-preview){
+  display:grid;grid-template-columns:minmax(0,1fr) var(--thumb-width,15%);
+  /* Let the last row absorb spare height instead of spreading the thumbnails. */
+  grid-template-rows:max-content max-content 1fr;
+  gap:14px 24px;align-items:start
+ }
+ .sequence-preview{grid-row:1 / -1}
+ .sequence-preview button{cursor:zoom-in}
+ .sequence .plate:first-of-type{margin-top:4px}
+ .sequence .plate .guide-media{--offset:6px}
+ .sequence .plate img{border-radius:5px}
+ .sequence .plate figcaption{font-size:13px;line-height:18px;margin-top:10px}
+ .sequence .plate [aria-current] img{outline:2px solid var(--portfolio-red);outline-offset:2px}
+ .sequence .plate [aria-current]+figcaption{color:var(--ink);font-weight:500}
+ #deployment .twins:has(.sequence-preview){grid-template-columns:minmax(0,1fr) 66%;--thumb-width:20%}
+ #deployment .sequence{grid-template-rows:max-content 1fr}
+ /* Both Deploy PNGs have 28 transparent pixels above the window at 1613px wide. */
+ #deployment .sequence-preview{margin-top:-1.736%}
+ #deployment-final .twins{grid-template-columns:minmax(0,1fr) 54%}
+ #model-summary .demo:has(.sequence-preview){grid-template-columns:minmax(0,1fr) 64%;--thumb-width:max(106px,14.5%)}
+}
+@media(min-width:810px) and (max-width:1149px) and (hover:hover){
+ #model-summary .sequence:has(.sequence-preview){grid-template-columns:1fr repeat(3,25%) 1fr;grid-template-rows:auto auto;gap:24px 12px}
+ #model-summary .sequence .plate:first-of-type{grid-column:2;margin-top:0}
+ #model-summary .sequence-preview{grid-area:1 / 1 / 2 / -1}
+}
+
+.workshop-photo img{border-radius:clamp(10px,1.5vw,20px)}
+
+/* Keep the corrected UI heading aligned to the 1613 x 1470 source at every zoom level. */
+.prompt-window::after{
+ content:"";position:absolute;pointer-events:none;
+ left:calc(116 / 1613 * 100%);top:calc(303 / 1470 * 100%);
+ width:calc(296 / 1613 * 100%);height:calc(44 / 1470 * 100%);
+ background:url("media/prompt-heading.svg?v=2") center/100% 100% no-repeat;
+}

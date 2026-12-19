@@ -1,0 +1,5 @@
+/* Fixed distance from the heading line box to its content frame. */
+:root { --section-gap: 64px; }
+.work-heading, .sq-scrap .sq-top, .words-heading {
+  margin-bottom: var(--section-gap);
+}

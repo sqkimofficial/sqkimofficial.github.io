@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="44" viewBox="0 0 296 44">
+  <rect width="296" height="44" fill="white"/>
+  <text x="8" y="30" fill="#353535" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="500" textLength="222" lengthAdjust="spacingAndGlyphs">Implement Prompt</text>
+  <g transform="translate(260 22)" fill="#aaa">
+    <circle r="9" fill="none" stroke="#aaa" stroke-width="2"/>
+    <circle cy="-4" r="1.2"/>
+    <path d="M-1 -1h2v6h-2z"/>
+  </g>
+</svg>

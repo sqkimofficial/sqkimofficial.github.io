@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000" role="img" aria-labelledby="title desc">
+ <title id="title">First iteration system architecture</title>
+ <desc id="desc">The extension supplies PDF, web and document sources. Perplexity handles research and writing. Approved results go to GPT 4.1 Nano for placement in a document, which can be reused as a source.</desc>
+ <defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#53585e"/></marker>
+  <style>
+   text {font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#22262a;text-anchor:middle}
+   .heading {font-size:32px;font-weight:600;letter-spacing:-1px;text-anchor:start}
+   .stage {font-size:22px;fill:#58575a;text-anchor:end}
+   .links {fill:none;stroke:#53585e;stroke-width:2.4;stroke-linejoin:round;marker-end:url(#arrow)}
+   .labels {font-size:20px;font-weight:500}
+   .node {fill:white;stroke-width:2.2}
+   .names {font-size:25px;font-weight:500;letter-spacing:-.6px}
+  </style>
+ </defs>
+ <rect x="64" y="52" width="1110" height="423" rx="20" fill="#faf3f3" stroke="#d9baba" stroke-width="2"/>
+ <rect x="64" y="517" width="1110" height="431" rx="20" fill="#f6f7f9" stroke="#c5ccd7" stroke-width="2"/>
+ <rect x="1216" y="260" width="520" height="688" rx="20" fill="#f2f7f5" stroke="#b8cec6" stroke-width="2"/>
+ <g class="heading">
+  <text x="98" y="107" style="text-anchor:start;fill:#874342">Perplexity API</text>
+  <text x="98" y="571" style="text-anchor:start;fill:#465977">Extension / GPT</text>
+  <text x="1250" y="316" style="text-anchor:start;fill:#386054">GPT 4.1 Nano API</text>
+ </g>
+ <g class="stage">
+  <text x="1138" y="106" style="text-anchor:end">Stage 1</text>
+  <text x="1700" y="315" style="text-anchor:end">Stage 2</text>
+ </g>
+ <!-- Perplexity can either use attached sources directly or run a research step. -->
+ <g class="links">
+  <path d="M24 385H166"/>
+  <path d="M318 385H490"/>
+  <path d="M664 385H992"/>
+  <path d="M578 345V262Q578 246 594 246H723"/>
+  <path d="M903 246H940Q956 246 956 262V369Q956 385 972 385H992"/>
+  <path d="M1068 345V176Q1068 160 1052 160H258Q242 160 242 176V345"/>
+  <path d="M814 205V176Q814 160 798 160H780" marker-end="none"/>
+  <path d="M1146 385H1391"/>
+  <path d="M1476 426V696"/>
+  <path d="M1600 739H1778"/>
+  <path d="M1352 739H1020"/>
+  <path d="M578 698V426"/>
+  <path d="M242 698V638Q242 622 258 622H562Q578 622 578 606M894 698V638Q894 622 878 622H594Q578 622 578 606" marker-end="none"/>
+  <path d="M151 850V829Q151 819 161 819H232Q242 819 242 809V782"/>
+  <path d="M333 850V829Q333 819 323 819H252Q242 819 242 809" marker-end="none"/>
+ </g>
+ <g class="labels">
+  <text x="405" y="372">fetch</text>
+  <text x="813" y="372">attach</text>
+  <text x="646" y="233">attach</text>
+  <text x="938" y="310" style="text-anchor:end">follow up with</text>
+  <text x="609" y="148">Reject</text>
+  <text x="1272" y="372">approve</text>
+  <text x="1492" y="560" style="text-anchor:start">into</text>
+  <text x="1187" y="725">recycled as</text>
+  <text x="258" y="665" style="text-anchor:start">through LLM</text>
+  <text x="594" y="665" style="text-anchor:start">through Chrome extension</text>
+  <text x="910" y="665" style="text-anchor:start">through LLM</text>
+  <text x="260" y="807" style="text-anchor:start">includes</text>
+ </g>
+ <g class="node" stroke="#ac6d6e">
+  <rect x="168" y="346" width="150" height="78" rx="12"/>
+  <rect x="492" y="346" width="172" height="78" rx="12"/>
+  <rect x="725" y="207" width="178" height="78" rx="12"/>
+  <rect x="994" y="346" width="152" height="78" rx="12"/>
+ </g>
+ <g class="node" stroke="#618e7b">
+  <rect x="1393" y="346" width="166" height="78" rx="12"/>
+  <rect x="1352" y="698" width="248" height="82" rx="12"/>
+ </g>
+ <g class="node" stroke="#788ba4">
+  <rect x="167" y="700" width="150" height="80" rx="12"/>
+  <rect x="503" y="700" width="150" height="80" rx="12"/>
+  <rect x="768" y="700" width="250" height="80" rx="12"/>
+  <rect x="83" y="850" width="136" height="68" rx="12"/>
+  <rect x="265" y="850" width="136" height="68" rx="12"/>
+ </g>
+ <g class="names">
+  <text x="243" y="394">Ask</text>
+  <text x="578" y="394" font-weight="700">Source</text>
+  <text x="814" y="255">Research</text>
+  <text x="1070" y="394">Write</text>
+  <text x="1476" y="394">Place</text>
+  <text x="1476" y="748">Document Entry</text>
+  <text x="242" y="749">PDF</text>
+  <text x="578" y="749">Web</text>
+  <text x="893" y="735">Other<tspan x="893" dy="28">Document Entries</tspan></text>
+  <text x="151" y="893">Digital</text>
+  <text x="333" y="893">Physical</text>
+ </g>
+</svg>

@@ -1,0 +1,32 @@
+#wall,#reader{--rule:#2323232f;--rose:#bb8686;--tint:#f0e4e4;color:#161616;display:grid;grid-template-columns:1fr 1fr;position:relative;box-shadow:inset 0 0 0 1px var(--rule)}
+.column{position:relative}.column+.column{box-shadow:inset 1px 0 var(--rule)}
+:where(#wall,#reader) :is(figure,blockquote){margin:0}
+:where(#wall,#reader) figure{position:relative;padding:clamp(28px,2.5vw,36px) clamp(26px,2.916667vw,42px);display:flex;flex-direction:column;gap:clamp(17px,1.74vw,25px);isolation:isolate}
+:where(#wall,#reader) :is(figure+figure,.copy){box-shadow:inset 0 1px var(--rule)}
+:where(#wall,#reader) figure:before{content:"";position:absolute;inset:8px;z-index:-1;background:var(--tint);opacity:0;mask:url(../assets/edge-still.png) center/100% 100% no-repeat;transition:opacity .28s}
+:where(#wall,#reader) figure:hover:before{opacity:.88}
+blockquote{font-size:clamp(17px,1.46vw,21px);line-height:calc(29 / 21);letter-spacing:-.026em;color:#232323;text-wrap:pretty}
+figcaption, .person{display:flex;flex-direction:column;gap:4px;text-align:left}
+:where(#wall,#reader) strong{font-size:clamp(16px,1.25vw,18px);font-weight:500;line-height:calc(22 / 18);letter-spacing:-.03em}
+.role{color:#5c5c5c;font-size:clamp(13px,1.041667vw,15px);letter-spacing:-.017em;line-height:calc(20 / 15)}
+.mark{display:grid;grid-template-columns:repeat(10,1fr);width:36px;height:24px;grid-template-rows:repeat(6,3.4px);gap:.2px;color:var(--rose)}
+.mark i{background:currentColor}
+figure:hover .mark i,.feature .mark i{animation:pulse 2.3s ease-in-out var(--phase) infinite alternate}
+@keyframes pulse{0%{scale:.53}55%,100%{scale:1}}
+.tick{position:absolute;left:0;top:0;width:12px;height:12px;background:linear-gradient(#773f3f,#773f3f) center/100% 1px no-repeat,linear-gradient(#773f3f,#773f3f) center/1px 100% no-repeat;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
+.tick.right{left:100%}.tick.low{top:100%}
+@media(max-width:760px){
+ #wall,#reader{grid-template-columns:1fr}
+ .column+.column{box-shadow:inset 0 1px var(--rule)}
+}
+@media(prefers-reduced-motion:reduce){
+ .mark i{animation:none!important}
+ :where(#wall,#reader) figure:before{transition:none}
+}
+
+/* Keep the live text in the layout while its construction lines draw. */
+@media(prefers-reduced-motion:no-preference){
+ #words #wall.pending{opacity:0}
+ #words #wall.drawing{pointer-events:none}
+ #words #wall.drawing canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+}

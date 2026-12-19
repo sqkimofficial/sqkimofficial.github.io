@@ -1,0 +1,44 @@
+/* Expandable notes for the Melange iterations and the layout study. */
+.reading:has(.rows) strong{font-weight:600}
+.rows{margin-top:24px}
+.rows,.rows details{background:repeating-linear-gradient(90deg,var(--divider-dashes)) top left/100% 1px no-repeat}
+.rows details{background-position:bottom left}
+.rows summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:48px;list-style:none;font-size:15px;font-weight:500;gap:14px}
+.rows summary::-webkit-details-marker{display:none}
+.rows summary:after{content:"";width:12px;height:12px;flex:none;background:linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat,linear-gradient(currentColor 0 0) center/1.5px 100% no-repeat}
+.rows details[open] summary:after{background-size:100% 1.5px,0 0}
+.rows summary:hover,.rows details[open] summary{color:#955858}
+.rows p{padding-bottom:16px;font-size:15px;line-height:1.5;letter-spacing:-.01em}
+.rows [data-region],#prompt-reference{
+ color:var(--ink);max-width:100%;text-align:left;
+ background:repeating-linear-gradient(90deg,var(--divider-dashes)) left bottom 1px/100% 1px no-repeat;
+}
+.rows [data-region][aria-current]{color:#894848}
+.rows [data-region]:is(:hover,:focus-visible),#prompt-reference:is(:hover,:focus-visible,[aria-expanded="true"]){
+ color:#894848;background:linear-gradient(var(--portfolio-red) 0 0) left bottom 1px/100% 1px no-repeat;
+}
+.rows [data-region]:focus-visible{outline:1px solid var(--portfolio-red);outline-offset:0;border-radius:2px}
+.region{
+ position:absolute;pointer-events:none;z-index:1;
+ color:var(--portfolio-red);background:#af69690a;
+ outline:1px solid #af696975;outline-offset:-1px;
+}
+.region::before,.region::after{
+ content:"";position:absolute;inset:0;--stroke:linear-gradient(currentColor 0 0);
+ background:var(--stroke) top left,var(--stroke) top right,var(--stroke) bottom left,var(--stroke) bottom right;
+ background-repeat:no-repeat;background-size:12px 2px;
+}
+.region::after{background-size:2px 12px}
+@media(prefers-reduced-motion:no-preference){
+ .region{animation:locate .18s ease-out}
+ @keyframes locate{from{opacity:.35;transform:scale(1.04)}}
+}
+
+#prompt-preview{
+ position:fixed;z-index:10;width:min(520px,calc(100vw - 24px));
+ filter:drop-shadow(0 6px 14px #261b1b1a);
+}
+@media(prefers-reduced-motion:no-preference){
+ #prompt-preview:not([hidden]){animation:prompt-in .14s ease-out}
+ @keyframes prompt-in{from{opacity:0;transform:translateY(3px)}}
+}

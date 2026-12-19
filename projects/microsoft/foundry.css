@@ -1,0 +1,62 @@
+/* Original Framer typefaces for the Microsoft insights. */
+@font-face{
+ font-family:"Foundry Sans";font-weight:400;font-display:swap;
+ src:url("fonts/hyundai-sans-regular.woff2") format("woff2")
+}
+@font-face{
+ font-family:"Foundry Sans";font-weight:500;font-display:swap;
+ src:url("fonts/hyundai-sans-medium.woff2") format("woff2")
+}
+@font-face{
+ font-family:"Foundry Inter";font-weight:400;font-display:swap;
+ src:url("fonts/inter-regular.woff2") format("woff2")
+}
+
+.benefits h4{display:flex;align-items:center;gap:8px}
+.benefits svg{
+ flex:none;width:20px;height:20px;fill:none;stroke:var(--portfolio-red);
+ stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round
+}
+
+/* The original six findings and two totals share the same inset outline. */
+.findings{gap:16px 10px;margin-top:16px}
+.findings>div,.counts>div{
+ padding:16px;border:0;border-radius:19px;box-shadow:inset 0 0 0 1px #2e2e2e;
+ color:#393939
+}
+.findings h4{
+ position:relative;margin:0;padding-left:26px;
+ font:400 16px/1.5 "Foundry Sans",sans-serif;letter-spacing:-.03em
+}
+.findings h4:before{
+ content:"";position:absolute;top:1px;left:0;width:20px;height:20px;
+ background:url("media/check.svg") center/contain no-repeat
+}
+.findings h4 strong{font-weight:500}
+.findings .results{margin:24px 0 0 12px}
+.findings .results li{
+ margin:0;padding-left:14px;color:#8e8989;
+ font:400 12px/1.5 "Foundry Inter",sans-serif;letter-spacing:normal
+}
+.findings .results li:before{
+ width:4px;height:4px;top:7px;border-radius:0;background:currentColor
+}
+
+#recommendations .counts{align-items:stretch;gap:16px;margin-top:16px}
+.counts>div{font:400 28px/1.5 "Foundry Inter",sans-serif;letter-spacing:-.06em}
+.counts strong{
+ font:inherit;font-size:36px;letter-spacing:inherit;margin:0;color:var(--ink)
+}
+.counts+.closing{
+ margin-top:64px;justify-content:flex-start;text-align:left;flex-wrap:wrap
+}
+@media(max-width:1199px){
+ .counts>div,.counts strong{font-size:22px}
+}
+@media(max-width:809px){
+ .findings{gap:16px}
+ .counts>div,.counts strong{font-size:20px}
+}
+@media(max-width:520px){
+ .benefits h4{font-size:16px;gap:6px}
+}

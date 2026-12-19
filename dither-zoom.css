@@ -1,0 +1,5 @@
+.flying-art{position:absolute;left:0;top:0;z-index:3;display:block;pointer-events:none;transform-origin:0 0;filter:drop-shadow(0 6px 12px #30202121)}
+.flying-art img{display:block;width:100%;height:100%}
+.flying-art img[hidden]{display:none}
+.flying-art canvas{position:absolute;pointer-events:none}
+.flying-art canvas[hidden]{display:none}

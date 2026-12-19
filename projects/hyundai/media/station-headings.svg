@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1365 132" preserveAspectRatio="none">
+ <path d="M0 1H1365 M0 71H1365 M0 131H1365 M273 71V132 M546 71V132 M819 0V132 M1092 71V132" stroke="#414549" stroke-width="2" fill="none"/>
+ <g text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" fill="#25282b" font-weight="500" font-size="31">
+  <text x="409.5" y="46">DRIVE THROUGH</text><text x="1092" y="46">TOWER</text>
+  <text x="136.5" y="111">Linear</text><text x="409.5" y="111">Circular</text><text x="682.5" y="111">Central</text>
+  <text x="955.5" y="111">Cubic</text><text x="1228.5" y="111">Dual</text>
+ </g>
+</svg>

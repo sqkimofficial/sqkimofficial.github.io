@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melange — Sun-Q Kim</title>
+<link rel="stylesheet" href="../../navigation.css?v=9">
+<link rel="stylesheet" href="../case.css?v=32">
+<link rel="stylesheet" href="../studies.css?v=9">
+<link rel="stylesheet" href="process.css?v=10">
+<script type="module" src="../../contact.js?v=4"></script>
+<script src="../case.js?v=18" defer></script>
+<script src="../steps.js?v=4" defer></script>
+<link rel="stylesheet" href="design-notes.css?v=2">
+<script src="design-notes.js?v=6" defer></script>
+<link rel="stylesheet" href="../../dither-zoom.css?v=1">
+<link rel="stylesheet" href="../../project-navigation.css?v=3">
+<link rel="expect" href="#project-ready" blocking="render">
+<script src="../../dither-zoom.js?v=1"></script>
+<script src="../../project-navigation.js?v=6" data-project="melange"></script>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/png" sizes="16x16" href="/sqk-dark-16.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/sqk-dark-32.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="48x48" href="/sqk-dark-48.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="64x64" href="/sqk-dark-64.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="16x16" href="/sqk-light-16.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="/sqk-light-32.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="/sqk-light-48.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="64x64" href="/sqk-light-64.png" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://www.sqkim.design/projects/melange/">
+<meta name="description" content="Designing ZETIC MELANGE for on-device AI model selection, benchmarking and deployment.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Melange — Sun-Q Kim">
+<meta property="og:description" content="Designing ZETIC MELANGE for on-device AI model selection, benchmarking and deployment.">
+<meta property="og:url" content="https://www.sqkim.design/projects/melange/">
+<meta property="og:image" content="https://www.sqkim.design/assets/melange.png">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="/analytics.js"></script>
+</head>
+<body>
+<header class="nav-study" data-surface="glass">
+ <a class="sqk-home" href="/" aria-label="Sun-Q Kim, home">
+  <svg viewBox="0 0 512 512" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="25" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M256 47H66.5V143.5H256.5V428.5H66.5V238H256.5M162.5 392V464.5M445.5 238L256.5 333L445 428"/>
+  </svg>
+ </a>
+
+ <nav aria-label="Portfolio" class="top-bar">
+  <a href="/#work">Work</a>
+  <a href="/#about">About</a>
+  <sq-contact><a class="email" href="mailto:sqkim@berkeley.edu">Contact ↗</a></sq-contact>
+ </nav>
+</header>
+<nav class="chapters" aria-label="Case study chapters">
+ <button type="button" class="chapter-menu" aria-expanded="false" aria-controls="chapter-rail">Chapters <span aria-hidden="true">+</span></button>
+ <div id="chapter-rail">
+  <div class="segment"><a href="#melange-intro"><span>Intro</span></a>
+  </div>
+  <div class="segment"><a href="#melange-context"><span>Context</span></a>
+   <button class="ruler-toggle" type="button" aria-expanded="false" aria-controls="context-ruler" aria-label="Context subsections"></button>
+   <div id="context-ruler" class="ruler" role="group" aria-label="Context subsections">
+    <a href="#startup"><span>The startup</span></a>
+    <a href="#on-device"><span>On-device AI</span></a>
+   </div>
+  </div>
+  <div class="segment"><a href="#melange-problem"><span>Problem</span></a>
+  </div>
+  <div class="segment"><a href="#melange-solution"><span>Solution</span></a>
+   <button class="ruler-toggle" type="button" aria-expanded="false" aria-controls="solution-ruler" aria-label="Solution subsections"></button>
+   <div id="solution-ruler" class="ruler" role="group" aria-label="Solution subsections">
+    <a href="#overview"><span>Overview</span></a>
+    <a href="#select"><span>Select</span></a>
+    <a href="#benchmark"><span>Benchmark</span></a>
+    <a href="#deploy"><span>Deploy</span></a>
+    <a href="#recommend"><span>Chat</span></a>
+   </div>
+  </div>
+  <div class="segment"><a href="#melange-process"><span>Process</span></a>
+   <button class="ruler-toggle" type="button" aria-expanded="false" aria-controls="process-ruler" aria-label="Process subsections"></button>
+   <div id="process-ruler" class="ruler" role="group" aria-label="Process subsections">
+    <a href="#three-steps"><span>Three steps</span></a>
+    <a href="#model-library"><span>Model library</span></a>
+    <a href="#library-final"><span>Final library</span></a>
+    <a href="#model-summary"><span>Model summary</span></a>
+    <a href="#summary-final"><span>Final summary</span></a>
+    <a href="#exploration"><span>Exploration</span></a>
+    <a href="#deployment"><span>Deploy pop-up</span></a>
+    <a href="#deployment-final"><span>Final pop-up</span></a>
+    <a href="#workshop"><span>Workshop</span></a>
+    <a href="#model-agent"><span>Recommender</span></a>
+    <a href="#chat-flow"><span>Chat flow</span></a>
+    <a href="#validation"><span>LA Hacks</span></a>
+   </div>
+  </div>
+  <div class="segment"><a href="#melange-outcome"><span>Outcome</span></a>
+  </div>
+ </div>
+</nav>
+<main>
+<section id="melange-intro" class="case-intro" aria-labelledby="title">
+ <figure class="guide-media"><img src="media/project-summary-14wdeJmd.png" width="2751" height="1505" alt="Melange model benchmarks and deployment guide" fetchpriority="high"></figure>
+ <div class="project-title" id="project-info">
+  <h1 id="title">Melange</h1>
+  <ul class="tags"><li>#On-Device AI</li><li>#Dev Tools</li><li>#AI Benchmarks</li><li>#Web Platform</li><li>#B2B</li></ul>
+ </div>
+ <div class="project-info">
+  <div class="summary"><div><p>Melange is a one-stop on-device AI model deployment platform for all mobile devices. Developers or casual app builders can deploy any AI model, review benchmark data for each model, and deploy them locally on mobile devices by copy &amp; pasting the SDK.</p></div><a class="visit" href="https://melange.zetic.ai" target="_blank" rel="noopener">Visit Platform <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a></div>
+  <dl class="meta">
+   <div><dt>Date</dt><dd>November 2025 - May 2026</dd></div>
+   <div><dt>Tools</dt><dd>Figma, Cursor, Codex, Adobe CC</dd></div>
+   <div><dt>Team</dt><dd>x2 Co-Founders<br>x1 Founding Product Designer <span>(Me)</span><br>x4 AI Engineers<br>x2 AI Engineer Interns<br>x2 Design Interns</dd></div>
+  </dl>
+ </div>
+</section>
+<section id="melange-context" class="chapter" aria-labelledby="context">
+ <h2 id="context">Context</h2>
+ <div id="startup" class="unit">
+  <div class="twins">
+ <div class="reading"><h3>The Startup</h3><p>I joined ZETIC as the Founding Product Designer, responsible for leading product design &amp; management including planning product roadmaps, developing &amp; implementing interfaces, ideating the brand design, and conducting user research.</p></div>
+ <figure class="movie diagram">
+ <video src="media/context-video-5xP86rky.mp4" width="946" height="374" aria-label="ZETIC" muted playsinline loop preload="none"></video>
+</figure>
+</div>
+  <dl class="stats"><div><dt>Name</dt><dd>ZETIC</dd></div><div><dt>Stage</dt><dd>Seed</dd></div><div><dt>Total Funding</dt><dd>$1.75M</dd></div><div><dt>Domain</dt><dd>On-Device AI</dd></div><div><dt>Partners / Clients</dt><dd>5+</dd></div><div><dt>Users</dt><dd>800+</dd></div></dl>
+ </div>
+ <div id="on-device" class="unit">
+  <div class="demo">
+ <div class="reading"><h3>Why Mobile On-Device AI Model Deployment?</h3><p>ZETIC is on a mission to make on-device AI model deployment for any mobile device possible. It comes with multiple advantages.</p></div>
+ <figure class="movie diagram">
+ <video data-paper="video" src="media/context-video-mGwKX4qv.mp4" width="1920" height="1080" aria-label="Why Mobile On-Device AI Model Deployment?" muted playsinline loop preload="none"></video>
+</figure>
+</div>
+  <div class="benefits">
+ <div>
+   <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path transform="translate(4.5 1.5)" d="M 10.5 0 L 9 7.5 L 15 9.75 L 4.5 21 L 6 13.5 L 0 11.25 Z"/>
+   </svg>
+   <h4>No Latency</h4><p>AI runs in real time without cloud latency</p></div>
+ <div>
+   <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path transform="translate(1.5 4.5)" d="M 0 3.375 C 0 1.511 3.358 0 7.5 0 C 11.642 0 15 1.511 15 3.375 C 15 5.239 11.642 6.75 7.5 6.75 C 3.358 6.75 0 5.239 0 3.375 Z"/>
+    <path transform="translate(1.5 7.875)" d="M 0 0 L 0 3.75 C 0 5.614 3.358 7.125 7.5 7.125 C 11.642 7.125 15 5.614 15 3.75 L 15 0"/>
+    <path transform="translate(6 10.969)" d="M 0 0 L 0 3.75"/>
+    <path transform="translate(10.175 9.067)" d="M 6.325 0 C 9.749 0.313 12.325 1.674 12.325 3.308 C 12.325 5.171 8.967 6.683 4.825 6.683 C 2.988 6.683 1.304 6.385 0 5.891"/>
+    <path transform="translate(7.5 12.375)" d="M 0 2.558 L 0 3.75 C 0 5.614 3.358 7.125 7.5 7.125 C 11.642 7.125 15 5.614 15 3.75 L 15 0"/>
+    <path transform="translate(18 15.469)" d="M 0 0 L 0 3.75"/>
+    <path transform="translate(12 10.969)" d="M 0 0 L 0 8.25"/>
+   </svg>
+   <h4>Save Cost</h4><p>No expensive GPU or Cloud token costs</p></div>
+ <div>
+   <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path transform="translate(3.75 8.25)" d="M 0.75 12 C 0.336 12 0 11.664 0 11.25 L 0 0.75 C 0 0.336 0.336 0 0.75 0 L 15.75 0 C 16.164 0 16.5 0.336 16.5 0.75 L 16.5 11.25 C 16.5 11.664 16.164 12 15.75 12 Z"/>
+    <path transform="translate(10.875 13.125)" d="M 0 1.125 C 0 0.504 0.504 0 1.125 0 C 1.746 0 2.25 0.504 2.25 1.125 C 2.25 1.746 1.746 2.25 1.125 2.25 C 0.504 2.25 0 1.746 0 1.125 Z" fill="currentColor" stroke="none"/>
+    <path transform="translate(8.25 1.5)" d="M 0 6.75 L 0 3.75 C 0 1.679 1.679 0 3.75 0 C 5.821 0 7.5 1.679 7.5 3.75 L 7.5 6.75"/>
+   </svg>
+   <h4>Full Privacy</h4><p>All data stays on your personal device</p></div>
+ <div>
+   <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path transform="translate(4.5 3.75)" d="M 0 0 L 15 16.5"/>
+    <path transform="translate(8.824 3.75)" d="M 8.873 10.058 L 13.507 4.471 C 13.635 4.317 13.695 4.118 13.671 3.919 C 13.648 3.721 13.545 3.54 13.385 3.42 C 10.448 1.193 6.862 -0.008 3.176 0 C 2.111 0 1.047 0.099 0 0.296"/>
+    <path transform="translate(1.5 4.988)" d="M 4.125 0 C 2.757 0.555 1.468 1.289 0.291 2.182 C 0.131 2.302 0.028 2.482 0.005 2.681 C -0.018 2.88 0.041 3.079 0.169 3.233 L 9.924 14.992 C 10.066 15.163 10.278 15.262 10.5 15.262 C 10.723 15.262 10.935 15.163 11.077 14.992 L 14.265 11.148"/>
+   </svg>
+   <h4>Offline Access</h4><p>Access anytime anywhere without internet connection</p></div>
+</div>
+ </div>
+</section>
+<section id="melange-problem" class="chapter" aria-labelledby="problem">
+ <h2 id="problem">Problem</h2>
+ <div id="fragmented-workflow" class="unit demo">
+  <div class="reading"><h3>Fragmented workflow &amp; lack of benchmark data for on-device mobile AI deployment</h3><p>Deploying AI models on-device for mobile devices is a very lengthy and complex manual process due to each mobile device being equipped with its own individual tech stack.</p><p>The entire process can take several weeks.</p></div>
+  <figure class="movie diagram">
+ <video data-paper="workflow" src="media/problem-video-0CNnuXmh.mp4" width="3486" height="2072" aria-label="Manual model deployment" muted playsinline loop preload="none"></video>
+</figure>
+ </div>
+</section>
+<section id="melange-solution" class="chapter" aria-labelledby="solution">
+ <h2 id="solution">Solution</h2>
+ <div id="overview" class="unit demo">
+  <div class="reading"><h3>A platform for builders to select, benchmark, and deploy AI Models locally on mobile</h3><p>Melange is a platform that processes your AI Model through optimization &amp; conversion so that it becomes local-deployment ready across any tech stack of mobile devices.</p></div>
+  <figure class="movie diagram">
+ <video data-paper="workflow" src="media/general-video-XR6jVJ1w.mp4" width="3486" height="2072" aria-label="Melange workflow" muted playsinline loop preload="none"></video>
+</figure>
+ </div>
+ <div id="select" class="unit demo feature">
+  <div class="reading"><h3><span>Feature 01</span> Select or Upload Model</h3><p>Bring your own model by uploading the raw model files or sharing the Hugging Face link.</p><p>Or you may select a model from our own model library.</p></div>
+  <figure class="movie guide-media">
+ <video src="media/feature-01-video-UeAETv65.mp4" width="3552" height="2160" aria-label="Select or Upload Model" muted playsinline loop preload="none" controls ></video>
+ <button class="transport" type="button" hidden aria-label="Play Select or Upload Model" data-name="Select or Upload Model"></button>
+</figure>
+ </div>
+ <div id="benchmark" class="unit demo feature">
+  <div class="reading"><h3><span>Feature 02</span> Benchmark</h3><p>Compare model performance metrics across 100+ real mobile devices to find the best deployment setting for each device.</p></div>
+  <figure class="movie guide-media">
+ <video src="media/feature-02-video-K2aUy3fJ.mp4" width="3552" height="2160" aria-label="Benchmark" muted playsinline loop preload="none" controls ></video>
+ <button class="transport" type="button" hidden aria-label="Play Benchmark" data-name="Benchmark"></button>
+</figure>
+ </div>
+ <div id="deploy" class="unit demo feature">
+  <div class="reading"><h3><span>Feature 03</span> Deploy</h3><p>Copy &amp; Paste our Melange SDK code block into your IDE environment to deploy the AI model in your project.</p></div>
+  <figure class="movie guide-media">
+ <video src="media/feature-03-video-pdrtYPOG.mp4" width="3552" height="2160" aria-label="Deploy" muted playsinline loop preload="none" controls ></video>
+ <button class="transport" type="button" hidden aria-label="Play Deploy" data-name="Deploy"></button>
+</figure>
+ </div>
+ <div id="recommend" class="unit demo feature">
+  <div class="reading"><h3><span>Feature 04</span> Chat &amp; Search Model Recommendations</h3><p>Unfamiliar with what model you need to build your local app?</p><p>Use our chat interface and tell us what you're building, and our agent will recommend the best models for you.</p></div>
+  <figure class="movie guide-media">
+ <video src="media/feature-04-video-GdomfGkL.mp4" width="3032" height="2160" aria-label="Chat &amp; Search Model Recommendations" muted playsinline loop preload="none" controls ></video>
+ <button class="transport" type="button" hidden aria-label="Play Chat &amp; Search Model Recommendations" data-name="Chat &amp; Search Model Recommendations"></button>
+</figure>
+ </div>
+</section>
+<section id="melange-process" class="chapter" aria-labelledby="process">
+ <h2 id="process">Process &amp; Iterations</h2>
+ <div id="three-steps" class="unit demo">
+  <div class="reading"><h3>The 3 step deployment process</h3><p>To market the simplified deployment process we are selling, I simplified our process into 3 steps :</p><p><strong>Select. Benchmark. Deploy</strong></p></div>
+  <figure class="movie diagram">
+ <video src="media/3-step-video-jQtMYO1X.mp4" width="1920" height="1080" aria-label="The 3 step deployment process" muted playsinline loop preload="none"></video>
+</figure>
+ </div>
+ <section id="model-library" class="unit process-step" aria-labelledby="model-library-title">
+  <h3 id="model-library-title">01 Select</h3>
+  <p class="step-subtitle">Model Library Design</p>
+  <div class="unit">
+   <div class="demo select-layout">
+    <div class="reading">
+     <h4>First Iteration</h4>
+     <p>The library showed many models at once, but <strong>logos competed with model names.</strong></p>
+     <div class="rows">
+      <details name="select-first"><summary>Goal</summary><p>Help builders browse ready-to-use models and narrow the list with <button data-region="filters">filters</button>.</p></details>
+      <details name="select-first"><summary>Design choices</summary><p>A <button data-region="grid">three-column grid</button> showed the range of models. Each card included <button data-region="tags">tags</button> for details such as task and size.</p></details>
+      <details name="select-first"><summary>Limitations</summary><p>Large <button data-region="logos">company logos</button> drew attention away from the model names. Longer names were <button data-region="cutoff">cut off</button> in the grid.</p></details>
+     </div>
+    </div>
+    <div class="library">
+  <figure id="library-first-page" class="plate screen-shot"><button type="button" class="guide-media" aria-label="Enlarge 1st Draft of the Model Library Page"><img src="media/1st-iteration-xJs8ZBVy.jpg" width="2268" height="1488" alt="1st Draft of the Model Library Page" loading="lazy" decoding="async"></button><figcaption>1st Draft of the Model Library Page</figcaption></figure>
+  <figure id="library-first-cards" class="plate"><button type="button" class="guide-media" aria-label="Enlarge 1st Draft of the Model Cards"><img src="media/1st-iteration-oKjxfEjJ.png" width="726" height="482" alt="1st Draft of the Model Cards" loading="lazy" decoding="async"></button><figcaption>1st Draft of the Model Cards</figcaption></figure>
+ </div>
+   </div>
+  </div>
+  <div id="library-final" class="unit">
+   <div class="demo select-layout">
+    <div class="reading">
+     <h4>Final Iteration</h4>
+     <p>The redesigned cards gave <strong>model names more room</strong> and made saved models easier to find.</p>
+     <div class="rows">
+      <details name="select-final"><summary>Goal</summary><p>Make long <button data-region="names">model names</button> easier to scan and reduce the number of clicks needed to browse.</p></details>
+      <details name="select-final"><summary>Design choices</summary><p>A wider <button data-region="search">search field</button> took priority. <button data-region="smaller-logos">Smaller logos</button> left room for the model name, and a <button data-region="star">star</button> let builders save a model.</p></details>
+      <details name="select-final"><summary>Effect</summary><p>More cards loaded as builders scrolled, removing pagination clicks. The <button data-region="favorites">Favorites tab</button> brought saved models together.</p></details>
+     </div>
+    </div>
+    <div class="library">
+  <figure id="library-final-page" class="plate screen-shot"><button type="button" class="guide-media" aria-label="Enlarge Final Draft of the Model Library Page"><img src="media/final-iteration-kCIjxeyW.jpg" width="2268" height="1488" alt="Final Draft of the Model Library Page" loading="lazy" decoding="async"></button><figcaption>Final Draft of the Model Library Page</figcaption></figure>
+  <figure id="library-final-cards" class="plate"><button type="button" class="guide-media" aria-label="Enlarge Final Draft of the Model Cards"><img src="media/final-iteration-bUcjP42Z.png" width="728" height="482" alt="Final Draft of the Model Cards" loading="lazy" decoding="async"></button><figcaption>Final Draft of the Model Cards</figcaption></figure>
+ </div>
+   </div>
+  </div>
+ </section>
+ <section id="model-summary" class="unit process-step" aria-labelledby="model-summary-title">
+  <h3 id="model-summary-title">02 Benchmark</h3>
+  <p class="step-subtitle">Model Summary Page Design</p>
+  <div class="unit">
+   <div class="demo">
+    <div class="reading">
+     <h4>First Iteration</h4>
+      <p>Builders wanted to compare inference modes <strong>before clicking Deploy.</strong></p>
+      <div class="rows">
+       <details name="topic">
+        <summary>Goal</summary>
+        <p>Help builders use <button data-region="metrics">performance metrics</button> to decide whether a model would run well on their device.</p>
+       </details>
+       <details name="topic">
+        <summary>Design choices</summary>
+        <p><button data-region="charts">Three pie charts</button> were used to show device compatibility at each quantization level. After clicking Deploy, builders could compare <button data-region="modes">inference modes</button> across devices and copy the <button data-region="code">SDK code</button> for their chosen mode.</p>
+       </details>
+       <details name="topic">
+        <summary>User feedback</summary>
+        <p>The <button data-region="charts">pie charts</button> lacked contrast, and builders found the <button data-region="comparison">model comparison</button> unhelpful. They wanted the <button data-region="modes">inference table</button> on the summary page.</p>
+       </details>
+      </div>
+     </div>
+    <div class="sequence" role="group" aria-label="Benchmark steps">
+    <figure id="summary-0" class="plate screen-shot">
+     <button type="button" class="guide-media" aria-label="Enlarge Step 1: Benchmarks"><img src="media/active-image-ABb409gw.jpg" width="2880" height="1932" alt="Step 1: Benchmarks" loading="lazy" decoding="async"></button>
+     <figcaption>01 Benchmarks</figcaption>
+    </figure>
+    <figure id="summary-1" class="plate screen-shot">
+     <button type="button" class="guide-media" aria-label="Enlarge Step 2: Inference Mode"><img src="media/image-stack-OyTRCzus.jpg" width="2880" height="1932" alt="Step 2: Inference Mode" loading="lazy" decoding="async"></button>
+     <figcaption>02 Inference Mode</figcaption>
+    </figure>
+    <figure id="summary-2" class="plate screen-shot">
+     <button type="button" class="guide-media" aria-label="Enlarge Step 3: Deploy SDK"><img src="media/image-stack-YbC5ixMR.jpg" width="2880" height="1932" alt="Step 3: Deploy SDK" loading="lazy" decoding="async"></button>
+     <figcaption>03 Deploy SDK</figcaption>
+    </figure>
+   </div>
+ </div>
+  </div>
+  <div id="summary-final" class="unit">
+   <div class="twins">
+  <div class="reading">
+     <h4>Final Iteration</h4>
+     <p>Builders could compare inference modes <strong>before clicking Deploy.</strong></p>
+     <div class="rows">
+      <details name="benchmark-final"><summary>Goal</summary><p>Show device compatibility and <button data-region="performance">inference performance</button> together on the summary page.</p></details>
+      <details name="benchmark-final"><summary>Design choices</summary><p>The <button data-region="table">inference table</button> replaced the model comparison. <button data-region="bars">Bar charts</button> replaced two pie charts to show compatibility by quantization level.</p></details>
+      <details name="benchmark-final"><summary>Effect</summary><p>Builders could review <button data-region="compatibility">overall compatibility</button> and compare modes on their device as soon as they opened a model card.</p></details>
+     </div>
+    </div>
+    <figure id="benchmark-revised" class="plate screen-shot"><button type="button" class="guide-media" aria-label="Enlarge The final version of the model benchmark summary page"><img src="media/final-iteration-H7mmilXu.jpg" width="2268" height="2360" alt="The final version of the model benchmark summary page" loading="lazy" decoding="async"></button><figcaption>The final version of the model benchmark summary page</figcaption></figure>
+ </div>
+  </div>
+  <div id="exploration" class="unit">
+   <div class="twins">
+  <div class="reading">
+     <h4>Exploratory Iteration</h4>
+     <p>Showing SDK code alongside benchmarks saved a click but <strong>made the page harder to scan.</strong></p>
+     <div class="rows">
+      <details name="benchmark-explore"><summary>Design choices</summary><p>The <button data-region="guide">deployment guide</button> appeared directly on the summary page, so builders could copy <button data-region="sample">SDK code</button> without clicking Deploy.</p></details>
+      <details name="benchmark-explore"><summary>Trade-offs</summary><p>The code competed with <button data-region="benchmarks">benchmark data</button> for space and made the transition to deployment less clear.</p></details>
+      <details name="benchmark-explore"><summary>Decision</summary><p>The combined view was set aside to keep Select, Benchmark and Deploy distinct.</p></details>
+     </div>
+    </div>
+    <figure id="benchmark-experiment" class="plate screen-shot"><button type="button" class="guide-media" aria-label="Enlarge An exploratory version of the model benchmark summary page"><img src="media/other-iteration-FUj5PGOG.jpg" width="2268" height="2360" alt="An exploratory version of the model benchmark summary page" loading="lazy" decoding="async"></button><figcaption>An exploratory version of the model benchmark summary page</figcaption></figure>
+ </div>
+  </div>
+ </section>
+ <section id="deployment" class="unit process-step" aria-labelledby="deployment-title">
+  <h3 id="deployment-title">03 Deploy</h3>
+  <p class="step-subtitle">Deploy Pop-Up</p>
+  <div class="unit">
+   <div class="twins">
+    <div class="reading">
+     <h4>First Iteration</h4>
+     <p>Builders needed prompt guidance <strong>before choosing a model</strong>, earlier than the Deploy step.</p>
+     <div class="rows">
+      <details name="deploy-first"><summary>Goal</summary><p>Give builders a way to deploy with either <button data-region="sdk">SDK code</button> or a <button data-region="prompt">natural language prompt</button>.</p></details>
+      <details name="deploy-first"><summary>Design choices</summary><p>In <button data-region="implement">Implement Code</button>, developers could choose a language and copy the SDK. In <button data-region="generate">Implement Prompt</button>, builders could describe their app to generate a prompt.</p></details>
+      <details name="deploy-first"><summary>User feedback</summary><p>The <button data-region="prompt-window">prompt option</button> appeared too late to help builders decide which model to use.</p></details>
+     </div>
+    </div>
+    <div class="sequence" role="group" aria-label="Deployment options">
+    <figure id="popup-0" class="plate">
+     <button type="button" class="guide-media" aria-label="Enlarge Implement Code"><img src="media/active-image-ESMyFcia.png" width="1613" height="1470" alt="Implement Code" loading="lazy" decoding="async"></button>
+     <figcaption>Implement Code</figcaption>
+    </figure>
+    <figure id="popup-1" class="plate">
+     <button type="button" class="guide-media" aria-label="Enlarge Implement Prompt"><span class="artwork prompt-window"><img src="media/image-stack-k4f7Z9tj.png" width="1613" height="1470" alt="Implement Prompt" loading="lazy" decoding="async"></span></button>
+     <figcaption>Implement Prompt</figcaption>
+    </figure>
+   </div>
+ </div>
+  </div>
+  <div id="deployment-final" class="unit">
+   <div class="twins">
+  <div class="reading"><h4>Final Iteration</h4><p>The implement prompt tab was removed reducing complexity of the deploy popup options.</p></div>
+  <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge The final version of the model deployment pop-up"><img src="media/final-iteration-OeadEC7L.png" width="1545" height="1433" alt="The final version of the model deployment pop-up" loading="lazy" decoding="async"></button><figcaption>The final version of the model deployment pop-up</figcaption></figure>
+ </div>
+  </div>
+ </section>
+ <div id="workshop" class="unit">
+  <div class="twins">
+   <div class="reading">
+    <h3>User Research Insights for Validation</h3>
+    <p>I <strong>interviewed 8 participants</strong> at our workshop with <strong>OpenAI</strong> on building on-device AI apps using Codex and Melange.</p>
+    <ul class="results">
+     <li>Builders with no development experience <strong>struggled with finding the model they needed</strong> to deploy for their app</li>
+     <li>Builders with no development experience <strong>spent too much time in the model library page</strong> as they had no knowledge of any of the AI models</li>
+     <li>Most builders <strong>did not spend time reviewing benchmarks</strong> and were simply looking for the best recommended solution</li>
+    </ul>
+   </div>
+ <figure class="workshop-photo"><img src="media/codex-research-R4Tpof1S.jpg" width="1536" height="1536" alt="Codex and Melange workshop" loading="lazy" decoding="async"></figure>
+</div>
+  <section id="design-question" aria-labelledby="design-question-title">
+   <h4 id="design-question-title">Additional design question</h4>
+   <p class="question-line">How do we support builders with no development experience in finding the AI models they need for their app?</p>
+  </section>
+ </div>
+ <section id="model-agent" class="unit process-step" aria-labelledby="model-agent-title">
+  <h3 id="model-agent-title">04 Chat Interface</h3>
+  <p class="step-subtitle">Model Recommender Agent</p>
+  <div class="unit">
+   <div class="reading"><h4>Redirecting the user flow</h4><p>Builders who lack technical knowledge of what model they need to build their on-device mobile AI app need a guided system to help them with their model search. The previous “<button type="button" id="prompt-reference" aria-expanded="false" aria-controls="prompt-preview">Implement Prompt</button>”<span id="prompt-preview" hidden></span> feature could help with this problem but it was buried too deep in the platform for users to interact with it. It needed to be resurfaced to the platform homepage.</p></div>
+   <figure class="plate diagram"><button type="button" class="guide-media" aria-label="Enlarge System architecture proposal of the model recommender chat feature"><img data-paper="flow" src="media/cito-chatsystem-0RFjmCOv.png" width="9719" height="6033" alt="System architecture proposal of the model recommender chat feature" loading="lazy" decoding="async"></button><figcaption>System architecture proposal of the model recommender chat feature</figcaption></figure>
+  </div>
+  <div id="chat-flow" class="unit">
+   <h4>Chat flow</h4>
+   <p>Builders can directly start describing what they are building and the model recommender will search for the best models necessary for the project. Users can select which models to deploy from the recommended list and view details of each model if needed. Finally they can download a markdown file including all the deployment settings and the SDK to paste it in their IDE for deployment.</p>
+   <div class="sequence" role="group" aria-label="Chat flow">
+    <figure id="chat-0" class="plate screen-shot">
+     <button type="button" class="guide-media" aria-label="Enlarge Step 1: Landing Page"><img src="media/active-image-5t13eYU9.jpg" width="2268" height="1151" alt="Step 1: Landing Page" loading="lazy" decoding="async"></button>
+     <figcaption>01 Landing Page</figcaption>
+    </figure>
+    <figure id="chat-1" class="plate screen-shot">
+     <button type="button" class="guide-media" aria-label="Enlarge Step 2: Chat Interaction"><img src="media/image-stack-eEervORd.jpg" width="2268" height="1151" alt="Step 2: Chat Interaction" loading="lazy" decoding="async"></button>
+     <figcaption>02 Chat Interaction</figcaption>
+    </figure>
+    <figure id="chat-2" class="plate screen-shot">
+     <button type="button" class="guide-media" aria-label="Enlarge Step 3: Model Card Details"><img src="media/image-stack-dAxC7DSR.jpg" width="2268" height="1151" alt="Step 3: Model Card Details" loading="lazy" decoding="async"></button>
+     <figcaption>03 Model Card Details</figcaption>
+    </figure>
+   </div>
+  </div>
+ </section>
+ <div id="validation" class="unit">
+  <div class="reading"><h3>User Research for Final Validation</h3><p>Our startup had the chance to sponsor our on-device mobile AI app track at LA Hacks. 30+ teams competed in our track and built apps using Melange. I conducted user interviews with 19 hackathon participants to gather their feedback. These were the insights :</p></div>
+  <div class="photo-grid">
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge LA Hacks field research 1"><img src="media/la-hacks-research-6K3qiidj.jpg" width="5712" height="4284" alt="LA Hacks field research 1" loading="lazy" decoding="async"></button></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge LA Hacks field research 2"><img src="media/la-hacks-research-vwm8TdyM.jpg" width="5712" height="4284" alt="LA Hacks field research 2" loading="lazy" decoding="async"></button></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge LA Hacks field research 3"><img src="media/la-hacks-research-cMupBzaL.jpg" width="5712" height="4284" alt="LA Hacks field research 3" loading="lazy" decoding="async"></button></figure>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge LA Hacks field research 4"><img src="media/la-hacks-research-5r6X1GeG.jpg" width="4032" height="3024" alt="LA Hacks field research 4" loading="lazy" decoding="async"></button></figure>
+</div>
+  <ul class="results"><li>Overall deployment process on the platform was intuitive &amp; straightforward enough to use without guidance</li><li>Designers without developer experience can easily find the models they need through the new chat interface</li><li>Developers requested direct MCP connection with the platform so they don't need to access the web platform to deploy AI models locally</li></ul>
+ </div>
+</section>
+<section id="melange-outcome" class="chapter" aria-labelledby="outcome">
+ <h2 id="outcome">Outcome &amp; Impact</h2>
+ <div id="impact" class="unit">
+  <div class="twins">
+ <ul class="results"><li>Melange acquired the <strong>first 800+ users</strong> within 6 months &amp; <strong>4+ enterprise partnerships &amp; contracts</strong> including Qualcomm, LG &amp; Liquid AI contributing to the funding of $1.75M in total.</li><li><strong>Accelerated front-end implementation by 40%</strong> taking on full end-to-end role of product development including Ideation, User Research, Design, and Deployment and building a scalable 50+ component design system using Cursor.</li><li><strong>Reduced AI model search time by 64%</strong> by building a skills-based chat interface &amp; MCP for IDE-based model deployment.</li></ul>
+ <figure class="plate"><button type="button" class="guide-media" aria-label="Enlarge The ZETIC team at a Melange event"><img src="media/outcome-takeaways-W3V1CxZO.png" width="5712" height="4284" alt="The ZETIC team at a Melange event" loading="lazy" decoding="async"></button></figure>
+</div>
+ </div>
+</section>
+</main>
+<footer><small>Copyright©2026. All right reserved Sun-Q Kim</small><a href="#melange-intro">Back To Top ↑</a></footer>
+<dialog aria-label="Enlarged image">
+ <button type="button" aria-label="Close image"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+ <span class="artwork"><img alt=""></span>
+</dialog>
+<span id="project-ready" hidden></span>
+</body>
+</html>
