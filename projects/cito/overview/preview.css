@@ -119,44 +119,30 @@ h3{font-size:clamp(22px,4.12cqw,38px);letter-spacing:-.044em;line-height:1.14;te
 .demo+.demo:before{height:46px;top:-41px;background:linear-gradient(#bfaeae 0 0) center top/1px 22px,var(--cross) left 5px bottom/1px 11px,var(--cross) right 5px bottom/1px 11px,var(--cross) left bottom 5px/11px 1px,var(--cross) right bottom 5px/11px 1px;background-repeat:no-repeat}
 .demo .eyebrow{margin-bottom:11px;color:var(--accent)}
 .demo .copy{padding:var(--space)}
-.demo figure{padding:0 var(--space)}
+.demo figure{position:relative;margin:0 var(--space)}
 .gallery{
-  --gap:clamp(10px,2cqw,18px);
-  --inset-button:clamp(22px,4.7%,32px);
-  --rest:0%;--start:0%;--active:0;
-  position:relative;display:flex;gap:var(--gap);overflow:hidden;isolation:isolate;
+  display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;isolation:isolate;
+  --stride:calc(100% + 10px);
 }
-/* Leave room for a button over each adjacent preview, even on the middle slide. */
-.gallery:has(.chevron){--rest:max(13%, var(--gap) + 40px)}
-.gallery:has(.clip:nth-child(3)){--rest:max(13%, (var(--gap) + 40px) * 2)}
-.gallery[data-position="middle"]{--start:calc(var(--rest) / 2);--inset-button:22px}
-.gallery[data-position="last"]{--start:var(--rest)}
+.gallery:has(.clip + .clip){grid-template-columns:90.75%}
 .clip{
-  flex:0 0 calc(100% - var(--rest));min-width:0;position:relative;
-  left:var(--start);transform:translateX(calc(-1 * var(--active) * (100% + var(--gap))));
+  grid-area:1/1;min-width:0;position:relative;
   border-radius:var(--radius);overflow:hidden;aspect-ratio:1670/1080;background:white;
 }
 .clip:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #18131020;border-radius:inherit}
-.clip[aria-hidden=true]{opacity:.72}
+.clip[aria-hidden=true]{visibility:hidden}
+.gallery .peek{transform:translateX(var(--stride));z-index:-1}
 video{pointer-events:none}
-.clip video{height:100%;object-fit:contain}
+.clip video,.clip img{height:100%;object-fit:contain}
+/* Center the controls on the video and its caption as a single slide. */
 .chevron{
-  position:absolute;top:50%;transform:translate(-50%,-50%);z-index:1;width:28px;height:28px;
-  display:grid;place-items:center;border-radius:50%;color:white;
-  background:color-mix(in srgb,var(--portfolio-red) 62%,#251e1eca);
-  box-shadow:0 1px 4px #341b1b30;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;
+  display:grid;place-items:center;border-radius:50%;color:white;background:rgb(0 0 0 / 20%);
 }
-.chevron svg{width:17px;height:17px;stroke-width:2.3}
-.chevron[hidden]{display:none}
-/* Keep a 44px tap target without obscuring the neighbouring demo. */
-.chevron:before{content:"";position:absolute;inset:-8px}
-.chevron.previous{left:var(--inset-button)}
-.chevron.next{left:calc(100% - var(--inset-button))}
-.chevron:is(:hover,:focus-visible){color:white;background:#703838}
-@media(prefers-reduced-motion:no-preference){
-  .clip{transition:transform .32s ease,left .32s ease,opacity .24s ease}
-  .chevron{transition:background-color .15s}
-}
+.chevron:before{content:"";position:absolute;inset:-2px}
+.chevron.previous{left:20px}
+.chevron.next{right:20px}
+.chevron:is(:hover,:focus-visible){color:white}
 figcaption{min-height:52px;gap:12px;padding:14px 0 17px;font-size:14px}
 output{font:12px ui-monospace,monospace;color:#665c5b;white-space:nowrap}
 .outcomes{gap:var(--space);padding:var(--space);border-block:1px solid var(--line);align-items:center}

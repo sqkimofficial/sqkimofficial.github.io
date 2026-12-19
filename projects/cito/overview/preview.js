@@ -38,30 +38,32 @@ for(const figure of document.querySelectorAll('.demo figure')){
   const gallery=figure.querySelector('.gallery');
   const clips=[...gallery.querySelectorAll('.clip')];
   if(clips.length<2)continue;
-  const previous=gallery.querySelector('.previous');
-  const next=gallery.querySelector('.next');
+  const previous=figure.querySelector('.previous');
+  const next=figure.querySelector('.next');
+  // The next slide peeks in even when a two-video gallery wraps around.
+  const peek=document.createElement('div');
+  peek.className='clip peek';
+  peek.setAttribute('inert','');
+  const poster=new Image();
+  poster.alt='';
+  peek.append(poster);
+  gallery.append(peek);
   let active=0;
   function update(){
     const video=clips[active].querySelector('video');
-    const focused=document.activeElement;
-    previous.hidden=active===0;
-    next.hidden=active===clips.length-1;
-    gallery.dataset.position=previous.hidden?'first':next.hidden?'last':'middle';
-    gallery.style.setProperty('--active',active);
-    if(focused===previous && previous.hidden)next.focus({preventScroll:true});
-    if(focused===next && next.hidden)previous.focus({preventScroll:true});
+    poster.src=clips[(active+1)%clips.length].querySelector('video').poster;
     const caption=figure.querySelector('figcaption span');
     caption.dataset.copy=video.dataset.caption;
     caption.textContent=video.getAttribute('aria-label');
     figure.querySelector('output').textContent='0'+(active+1)+' / 0'+clips.length;
   }
   function change(step){
-    if(!clips[active+step])return;
-    const old=clips[active].querySelector('video');
+    const outgoing=clips[active];
+    const old=outgoing.querySelector('video');
     old.pause();
     visible.delete(old);
-    clips[active].setAttribute('aria-hidden','true');
-    active+=step;
+    outgoing.setAttribute('aria-hidden','true');
+    active=(active+step+clips.length)%clips.length;
     const clip=clips[active];
     clip.removeAttribute('aria-hidden');
     const video=clip.querySelector('video');
@@ -69,6 +71,13 @@ for(const figure of document.querySelectorAll('.demo figure')){
     update();
     visible.add(video);
     start(video);
+    if(reducedMotion.matches)return;
+    const left='translateX(calc(-1 * var(--stride)))',right='translateX(var(--stride))';
+    function slide(el,from,to){
+      el.animate({transform:[from,to],visibility:['visible','visible']},{duration:320,easing:'ease'});
+    }
+    slide(outgoing,'none',step>0?left:right);
+    slide(clip,step>0?right:left,'none');
   }
   previous.addEventListener('click',()=>change(-1));
   next.addEventListener('click',()=>change(1));
