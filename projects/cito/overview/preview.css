@@ -137,12 +137,24 @@ video{pointer-events:none}
 /* Center the controls on the video and its caption as a single slide. */
 .chevron{
   position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;
-  display:grid;place-items:center;border-radius:50%;color:white;background:rgb(0 0 0 / 20%);
+  display:grid;place-items:center;border-radius:50%;color:white;background:rgb(0 0 0 / var(--arrow-opacity,20%));
 }
 .chevron:before{content:"";position:absolute;inset:-2px}
 .chevron.previous{left:20px}
 .chevron.next{right:20px}
 .chevron:is(:hover,:focus-visible){color:white}
+@media(hover:hover){
+  .demo figure:hover{--arrow-opacity:48%}
+  .chevron:hover{--arrow-opacity:78%;box-shadow:0 2px 8px #0002}
+}
+@media(hover:none){
+  .demo figure{--arrow-opacity:48%}
+}
+.chevron:focus-visible{--arrow-opacity:78%}
+.chevron:active{--arrow-opacity:90%}
+@media(prefers-reduced-motion:no-preference){
+  .chevron{transition:background-color .16s ease,box-shadow .16s ease}
+}
 figcaption{min-height:52px;gap:12px;padding:14px 0 17px;font-size:14px}
 output{font:12px ui-monospace,monospace;color:#665c5b;white-space:nowrap}
 .outcomes{gap:var(--space);padding:var(--space);border-block:1px solid var(--line);align-items:center}
