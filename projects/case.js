@@ -270,12 +270,28 @@ modal.addEventListener('close',()=>{
 
 // Clear only near-white pixels reachable from the perimeter. Keep white
 // screens and labels inside the illustration opaque.
-function maskExterior(ctx,queue,mask,workflow=false){
+function maskExterior(ctx,queue,mask,kind){
  const {width:w,height:h}=mask;
  const pixels=ctx.getImageData(0,0,w,h).data;
+ // Deployment cards fade at the top and bottom of each moving column.
+ // Close only rows with both side strokes so the grid cannot leak inside.
+ if(kind==='deployment'){
+   // Column centers on the 640 x 360 matte, from Runtime through Chip.
+   for(const center of [262,314,367,420,469]){
+     for(let y=146;y<280;y++){
+       const row=y*w;
+       let left=center-21,right=center+21;
+       while(left<center-15 && pixels[(row+left)*4]>=249)left++;
+       while(right>center+15 && pixels[(row+right)*4]>=249)right--;
+       if(right-left>=33){
+         for(let x=left;x<=right;x++)pixels[(row+x)*4]=0;
+       }
+     }
+   }
+ }
  // The workflow videos have faint box edges and a thin encoding seam.
  // Seal the white area between matching edges even during a zoom or fade.
- if(workflow){
+ if(kind==='workflow'){
    const axis=Math.round(w*.514);
    for(let y=0;y<h;y++){
      const row=y*w*4;
@@ -346,7 +362,7 @@ for(const video of document.querySelectorAll('video[data-paper]')){
  if(!video.requestVideoFrameCallback)continue;
  const matte=document.createElement('canvas');
  const w=matte.width=640,h=matte.height=Math.round(w*video.height/video.width);
- const workflow=video.dataset.paper==='workflow';
+ const kind=video.dataset.paper;
  const sample=matte.getContext('2d',{willReadFrequently:true});
  const queue=new Uint32Array(w*h),mask=sample.createImageData(w,h);
  const canvas=document.createElement('canvas');
@@ -354,15 +370,15 @@ for(const video of document.querySelectorAll('video[data-paper]')){
  const output=canvas.getContext('2d');
  function drawFrame(){
    if(video.readyState<2)return;
-   const width=Math.min(video.videoWidth,Math.round(video.clientWidth*devicePixelRatio));
+   const width=Math.min(video.videoWidth,Math.round(video.getBoundingClientRect().width*devicePixelRatio));
    if(!width)return;
    if(canvas.width!==width){
      canvas.width=width;
      canvas.height=Math.round(width*video.videoHeight/video.videoWidth);
    }
    sample.drawImage(video,0,0,w,h);
-   maskExterior(sample,queue,mask,workflow);
-   if(workflow){
+   maskExterior(sample,queue,mask,kind);
+   if(kind==='workflow'){
      sample.clearRect(0,0,w,1);
      sample.clearRect(0,0,1,h);
    }

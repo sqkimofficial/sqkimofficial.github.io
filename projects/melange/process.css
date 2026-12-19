@@ -1,6 +1,6 @@
 /* The diagram sits above and right of center inside the video’s blank margins. */
 #three-steps .diagram{overflow:hidden}
-#three-steps .diagram video{transform:scale(1.4);transform-origin:63% 33%}
+#three-steps .diagram :is(video,canvas){transform:scale(1.4);transform-origin:63% 33%}
 
 /* Each numbered step owns its iterations. Leave the chapter spacing between steps. */
 .process-step > h3{font-size:28px;margin-bottom:6px}
